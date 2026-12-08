@@ -56,11 +56,11 @@ PAGE = """<!doctype html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://yc-taken-apart.vercel.app/og.png">
-<meta property="og:url" content="https://yc-taken-apart.vercel.app/s/{slug}/">
+<meta property="og:image" content="https://yc-fyi.vercel.app/og.png">
+<meta property="og:url" content="https://yc-fyi.vercel.app/s/{slug}/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yc-taken-apart.vercel.app/og.png">
-<link rel="canonical" href="https://yc-taken-apart.vercel.app/#{slug}">
+<meta name="twitter:image" content="https://yc-fyi.vercel.app/og.png">
+<link rel="canonical" href="https://yc-fyi.vercel.app/#{slug}">
 <meta http-equiv="refresh" content="0; url=../../#{slug}">
 </head><body><script>location.replace("../../#{slug}")</script>
 <a href="../../#{slug}">{name} on everything-ai</a></body></html>

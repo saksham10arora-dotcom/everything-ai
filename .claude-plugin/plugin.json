@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "The core jobs of 377 YC AI startups as 10 free skills: evals, due diligence, outbound, security audit, bookkeeping, contract review, data analysis, regulation tracking, tutoring and document extraction.",
   "author": { "name": "Saksham Arora", "url": "https://saksham.digital" },
-  "homepage": "https://yc-taken-apart.vercel.app/",
+  "homepage": "https://yc-fyi.vercel.app/",
   "repository": "https://github.com/saksham10arora-dotcom/everything-ai",
   "license": "MIT",
   "keywords": ["skills", "yc", "startups", "evals", "bookkeeping", "contract-review", "security-audit"]
