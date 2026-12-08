@@ -1,0 +1,17 @@
+{
+  "row": "one per invoice",
+  "fields": {
+    "vendor": "string",
+    "invoice_no": "string",
+    "date": "date YYYY-MM-DD",
+    "due_date": "date YYYY-MM-DD",
+    "currency": "currency code",
+    "subtotal": "number",
+    "tax": "number",
+    "total": "number",
+    "check": "string",
+    "notes": "string",
+    "source_file": "string",
+    "page": "integer"
+  }
+}

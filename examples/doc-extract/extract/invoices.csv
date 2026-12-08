@@ -1,0 +1,5 @@
+vendor,invoice_no,date,due_date,currency,subtotal,tax,total,check,notes,source_file,page
+Northwind Cloud Services,NW-2026-0412,2026-10-03,2026-11-02,USD,180.00,0.00,180.00,OK,,invoice_1.pdf,1
+Sharma Office Supplies,SOS/1187,2026-10-11,2026-10-26,INR,11100.00,1998.00,13098.00,OK,,invoice_2.pdf,1
+Kite Design Studio,KDS-077,2026-10-19,2026-11-18,INR,30000.00,5400.00,35400.00,OK,,invoice_3.pdf,1
+Bluefin Logistics,BL-55821,2026-10-24,2026-11-08,INR,19200.00,2304.00,22004.00,total 22004.00 != subtotal 19200.00 + tax 2304.00 (diff 500.00),,invoice_4.pdf,1
