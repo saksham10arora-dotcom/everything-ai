@@ -5,7 +5,7 @@ description: Use when the user says "/due-diligence", "research this company", "
 
 # /due-diligence: a sourced memo on a company or market
 
-The job 53 YC startups (2024-2026) sell: investment, deal and market research.
+The job 54 YC startups (2024-2026) sell: investment, deal and market research.
 
 ## 1. Frame it
 State the question in one line ("Is X a good company to join / partner with / invest in?" or "How big and crowded is market Y?"). Ask only if the purpose is truly unclear.

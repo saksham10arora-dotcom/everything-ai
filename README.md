@@ -1,6 +1,22 @@
+<p align="center"><a href="https://yc-fyi.vercel.app/"><img src="docs/demo.gif" width="860" alt="The everything-ai site: 1,617 dots, one per YC AI startup, split 8%, 59% and 33%. Clicking Bookkeeping lists the startups selling that job; picking one shows its verdict and the free /bookkeeper skill."></a></p>
+
 # everything-ai
 
-**YC's AI startups, taken apart.** Every AI startup YC funded since 2024, sorted by the job it does. The jobs one person can run themselves are shipped as free skills for Claude Code and Codex.
+**YC's 1,617 AI startups, taken apart. 2 in 3 sell a workflow your agent can already run.**
+
+Every AI startup YC funded since 2024, sorted by the job it does. The 10 biggest jobs one person can run are here as free skills for Claude Code and Codex, covering the core job of 377 of those startups. Free, MIT, no signup, no API key. They run on your own files.
+
+<p align="center"><a href="https://yc-fyi.vercel.app/"><b>Look up any startup at yc-fyi.vercel.app</b></a></p>
+
+```bash
+claude plugin install everything-ai --marketplace saksham10arora-dotcom/everything-ai
+```
+
+| You want to | Go to |
+|---|---|
+| Check a startup you pay for, or are about to | [The website](https://yc-fyi.vercel.app/): type its name or the job |
+| The 10 skills | [Install](#install), one line above for Claude Code |
+| The data and how it was made | [`data/`](data/) and [How this was made](#how-this-was-made) |
 
 ```
 1,617 AI startups in YC batches since 2024
@@ -9,7 +25,7 @@
   529  (33%)  can't be rebuilt this way: hardware, AI infrastructure, biotech, regulated systems
 ```
 
-So for 2 in 3 of them, the workflow itself is something your own agent can already do. What you pay for is everything around it.
+For 2 in 3 of them, the workflow itself is something your own agent can already do. What you pay for is everything around it: integrations, data, support and someone accountable.
 
 ## The skills
 
@@ -18,7 +34,7 @@ Each skill does the core job a group of startups sells, on your own files, in yo
 | Skill | The job | YC startups doing it | Tested on | Result |
 |---|---|---:|---|---|
 | [`/evals`](skills/evals/SKILL.md) | Test and grade an AI prompt or agent | 69 | This repo's own labelling prompt | 13/20; found 3 real bugs, since fixed |
-| [`/due-diligence`](skills/due-diligence/SKILL.md) | Sourced memo on a company or market | 53 | The agent-evals market, late 2026 | Memo with 6 acquisitions and funding rounds, every number linked |
+| [`/due-diligence`](skills/due-diligence/SKILL.md) | Sourced memo on a company or market | 54 | The agent-evals market, late 2026 | Memo with 6 acquisitions and funding rounds, every number linked |
 | [`/outbound`](skills/outbound/SKILL.md) | Research prospects, draft outreach (never sends) | 48 | Two real YC dev-tool startups | 2 drafts with sourced hooks; 3 other candidates rejected with reasons |
 | [`/security-audit`](skills/security-audit/SKILL.md) | Secrets, vulnerable code, CI and agent risks | 44 | A public open-source repo | 5 high, 3 medium, 6 low, each with file:line |
 | [`/bookkeeper`](skills/bookkeeper/SKILL.md) | Categorize a statement, reconcile, monthly summary | 43 | Bank statement with a planted duplicate | Caught the duplicate; balance check passed |
@@ -32,14 +48,22 @@ The bank statement, invoices and contract used in testing are synthetic, built w
 
 ## Install
 
+**Claude Code**, as a plugin:
+
+```bash
+claude plugin install everything-ai --marketplace saksham10arora-dotcom/everything-ai
+```
+
+**Codex**, or Claude Code without plugins:
+
 ```bash
 git clone https://github.com/saksham10arora-dotcom/everything-ai ~/everything-ai
 python3 ~/everything-ai/scripts/install.py
 ```
 
-This links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). If you already have a skill with the same name, it's skipped and left alone. `python3 scripts/install.py --remove` takes the links out again.
+The script links every skill into `~/.agents/skills` (Codex) and `~/.claude/skills` (Claude Code). If you already have a skill with the same name, it's skipped and left alone. `python3 ~/everything-ai/scripts/install.py --remove` takes the links out again.
 
-Then in any project, say what you need: `/bookkeeper statement.csv`, `/contract-review offer.pdf`, `/evals my prompt in app.py`.
+Then in any project, say what you need: `/bookkeeper statement.csv`, `/contract-review offer.pdf`, `/evals my prompt in app.py`. Installed as a plugin, the skills also answer to `/everything-ai:bookkeeper` and so on.
 
 ## You already have these
 
@@ -56,7 +80,7 @@ The 529 "no" startups are mostly AI infrastructure, robots and hardware, drug di
 3. **Jobs.** A second pass mapped each startup to one of 52 jobs ([`scripts/cluster.py`](scripts/cluster.py)).
 4. **Skills.** The 10 biggest jobs that one person can actually run became skills. Each was run once, headless, on a real input.
 
-Reproduce the numbers above with `python3 scripts/stats.py`. Everything it reads is in [`data/`](data/).
+Reproduce the numbers above with `python3 scripts/stats.py`. Everything it reads is in [`data/`](data/). The website in [`docs/`](docs/) is built from the same files with `python3 scripts/site_data.py`.
 
 ## Limits
 
