@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>everything-ai: YC's 1,617 AI startups, taken apart</title>
+<meta name="description" content="2 in 3 of YC's AI startups sell a workflow your agent can already run. Look up any of them, and get the free Claude Code and Codex skills that do the job.">
+<meta property="og:title" content="YC's 1,617 AI startups, taken apart">
+<meta property="og:description" content="2 in 3 sell a workflow your agent can already run. Look one up, get the free skill.">
+<meta property="og:image" content="https://saksham.digital/everything-ai/og.png">
+<meta property="og:url" content="https://saksham.digital/everything-ai/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saksham.digital/everything-ai/og.png">
+<link rel="canonical" href="https://saksham.digital/everything-ai/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d33a8'/%3E%3Ccircle cx='5' cy='8' r='2' fill='%23d4f25a'/%3E%3Ccircle cx='11' cy='8' r='2' fill='%23f2f4fb'/%3E%3C/svg%3E">
+<script>if (location.hostname === "blog.saksham.digital") location.replace("https://saksham.digital/everything-ai/" + location.search + location.hash);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: oklch(0.31 0.16 266);
+  --bg-deep: oklch(0.24 0.12 266);
+  --line: oklch(0.45 0.13 266);
+  --ink: oklch(0.97 0.01 266);
+  --ink-soft: oklch(0.86 0.04 266);
+  --ink-dim: oklch(0.74 0.06 266);
+  --yes: oklch(0.91 0.19 124);
+  --partly: oklch(0.93 0.03 266);
+  --no: oklch(0.55 0.1 266);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --wrap: min(1120px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+  --z-sticky: 10; --z-popover: 20; --z-tooltip: 30;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; font-variation-settings: "wdth" 100; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--yes); }
+:focus-visible { outline: 2px solid var(--yes); outline-offset: 3px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+h1, h2, h3 { margin: 0; line-height: 1.02; text-wrap: balance; font-variation-settings: "wdth" 80; }
+p { margin: 0; text-wrap: pretty; max-width: 66ch; }
+code, .cmd { font-family: var(--mono); font-size: 0.88em; }
+
+/* top bar */
+.bar { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; font-size: 0.95rem; }
+.bar .mark { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.bar .mark span { color: var(--yes); }
+.bar nav { display: flex; gap: 1.5rem; }
+.bar nav a { text-decoration: none; color: var(--ink-soft); }
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 8vh, 5.5rem) 1rem; }
+.hero h1 { font-size: clamp(2.75rem, 8.2vw, 6rem); font-weight: 760; letter-spacing: -0.035em; max-width: 16ch; }
+.hero .hook { margin-top: clamp(1.25rem, 3vw, 2rem); font-size: clamp(1.35rem, 2.9vw, 2.1rem); line-height: 1.2; font-weight: 450; max-width: 30ch; letter-spacing: -0.01em; }
+.hero .hook b { color: var(--yes); font-weight: 700; }
+.hero .lede { margin-top: 1.25rem; color: var(--ink-soft); max-width: 58ch; }
+
+/* unit chart */
+.chart { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); position: relative; }
+.row { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: center; }
+.row .lab { display: grid; gap: 0.15rem; }
+.row .pct { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 760; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+.row[data-g="y"] .pct { color: var(--yes); }
+.row[data-g="n"] .pct { color: var(--ink-dim); }
+.row .what { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.35; }
+.row canvas { width: 100%; display: block; cursor: crosshair; }
+.tip { position: fixed; z-index: var(--z-tooltip); pointer-events: none; background: var(--ink); color: var(--bg-deep); padding: 0.55rem 0.75rem; max-width: 19rem; font-size: 0.85rem; line-height: 1.35; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.tip.on { opacity: 1; transform: none; }
+.tip b { display: block; font-size: 0.95rem; }
+.chart-note { color: var(--ink-dim); font-size: 0.85rem; }
+.coarse-ptr { display: none; }
+@media (hover: none) { .fine-ptr { display: none; } .coarse-ptr { display: inline; } }
+
+/* lookup */
+.lookup { background: var(--ink); color: var(--bg-deep); margin-top: clamp(4rem, 10vw, 7rem); padding-block: clamp(3rem, 7vw, 5rem); }
+.lookup h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 760; letter-spacing: -0.03em; }
+.lookup .sub { margin-top: 0.75rem; color: oklch(0.38 0.08 266); }
+.search { position: relative; margin-top: 2rem; max-width: 44rem; }
+.search input { width: 100%; font: inherit; font-size: clamp(1.15rem, 2.4vw, 1.5rem); padding: 1rem 1.15rem; border: 2px solid var(--bg); background: #fff; color: var(--bg-deep); border-radius: 0; }
+.search input::placeholder { color: oklch(0.5 0.06 266); }
+.search input:focus { outline: none; box-shadow: 0 0 0 4px oklch(0.91 0.19 124 / 0.9); }
+.opts { position: absolute; z-index: var(--z-popover); left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid var(--bg); border-top: 0; max-height: 22rem; overflow: auto; }
+.opts[hidden] { display: none; }
+.opts li { padding: 0.65rem 1.15rem; cursor: pointer; display: grid; gap: 0.05rem; }
+.opts li small { color: oklch(0.45 0.06 266); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opts li[aria-selected="true"] { background: oklch(0.93 0.04 266); }
+.tryline { margin-top: 0.9rem; font-size: 0.95rem; color: oklch(0.4 0.07 266); }
+.tryline button { font: inherit; background: none; border: 0; padding: 0; color: var(--bg); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.result { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.result[hidden] { display: none; }
+.result .who h3 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 740; letter-spacing: -0.02em; }
+.result .meta { margin-top: 0.3rem; font-size: 0.9rem; color: oklch(0.42 0.06 266); }
+.result .one { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; }
+.result .job { margin-top: 0.9rem; color: oklch(0.38 0.07 266); }
+.verdict { background: var(--bg); color: var(--ink); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 0.9rem; align-content: start; }
+.verdict .v { font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
+.verdict[data-v="y"] .v { color: var(--yes); }
+.verdict .skill { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+.verdict .skill .cmd { display: inline-block; color: var(--yes); font-size: 1.05rem; font-weight: 600; }
+.verdict .fine { font-size: 0.8rem; color: var(--ink-dim); }
+
+/* skills ledger */
+.section { padding-block: clamp(4rem, 10vw, 7rem) 0; }
+.section h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 760; letter-spacing: -0.03em; max-width: 18ch; }
+.section .sub { margin-top: 0.9rem; color: var(--ink-soft); }
+.ledger { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+.ledger a.item { display: grid; grid-template-columns: 5.5rem minmax(10rem, 13rem) 1fr; gap: 0 1.75rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line); text-decoration: none; align-items: baseline; transition: background .2s; }
+.ledger a.item:hover { background: var(--bg-deep); color: inherit; }
+.ledger .n { font-size: 2.1rem; font-weight: 760; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+.ledger .n small { display: block; font-size: 0.72rem; font-weight: 400; letter-spacing: 0; color: var(--ink-dim); margin-top: 0.3rem; font-variation-settings: "wdth" 100; }
+.ledger .cmd { color: var(--yes); font-size: 1.05rem; font-weight: 600; }
+.ledger .job { display: block; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.35; margin-top: 0.2rem; }
+.ledger .proof { color: var(--ink); line-height: 1.45; }
+.ledger .proof span { color: var(--ink-dim); }
+
+/* install */
+.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.term { background: var(--bg-deep); padding: 1.25rem 1.25rem 1rem; font-family: var(--mono); font-size: 0.9rem; line-height: 1.75; overflow-x: auto; position: relative; }
+.term > div { white-space: nowrap; }
+.term .p { color: var(--ink-dim); user-select: none; }
+.term .c { color: var(--yes); }
+.copy { position: absolute; top: 0.75rem; right: 0.75rem; font: 600 0.8rem var(--sans); background: var(--ink); color: var(--bg-deep); border: 0; padding: 0.4rem 0.7rem; cursor: pointer; }
+.term .after { color: var(--ink-soft); margin-top: 0.6rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; }
+
+/* split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+.split h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 740; letter-spacing: -0.02em; }
+.split h3 em { font-style: normal; color: var(--yes); }
+.split h3 em.dim { color: var(--ink-dim); }
+.split p { margin-top: 0.9rem; color: var(--ink-soft); }
+
+.limits { margin-top: 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.85rem; max-width: 70ch; }
+.limits li { color: var(--ink-soft); }
+.limits b { color: var(--ink); font-weight: 650; }
+
+footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .bar nav a.hide-s { display: none; }
+  .row { grid-template-columns: 1fr; gap: 0.6rem; }
+  .row .lab { grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center; }
+  .result, .install, .split { grid-template-columns: 1fr; }
+  .ledger a.item { grid-template-columns: 4.25rem 1fr; }
+  .ledger .proof { grid-column: 2; margin-top: 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="./">everything<span>-</span>ai</a>
+    <nav><a href="#lookup">Look one up</a><a class="hide-s" href="#skills">Skills</a><a href="https://github.com/saksham10arora-dotcom/everything-ai">GitHub</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>YC's 1,617 AI startups, taken apart.</h1>
+    <p class="hook"><b>2 in 3</b> sell a workflow your agent can already run.</p>
+    <p class="lede">Every AI startup YC funded since 2024, sorted by the job it does. The jobs one person can run are shipped here as free skills for Claude Code and Codex. Each dot below is one startup.</p>
+
+    <div class="chart" id="chart" aria-label="1,617 YC AI startups split into three groups">
+      <div class="row" data-g="y">
+        <div class="lab"><span class="pct">8%</span><span class="what">134 one person can rebuild whole, with an AI agent</span></div>
+        <canvas data-g="y" role="img" aria-label="134 startups one person can rebuild"></canvas>
+      </div>
+      <div class="row" data-g="p">
+        <div class="lab"><span class="pct">59%</span><span class="what">954 where your agent runs the core workflow; you'd pay for integrations, data and support</span></div>
+        <canvas data-g="p" role="img" aria-label="954 startups whose core workflow one person can run"></canvas>
+      </div>
+      <div class="row" data-g="n">
+        <div class="lab"><span class="pct">33%</span><span class="what">529 that can't be rebuilt this way: chips, robots, biotech, regulated systems</span></div>
+        <canvas data-g="n" role="img" aria-label="529 startups that can't be rebuilt this way"></canvas>
+      </div>
+      <p class="chart-note"><span class="fine-ptr">Hover a dot to see the startup. Click it to look it up.</span><span class="coarse-ptr">Tap a dot to look that startup up.</span></p>
+    </div>
+  </section>
+</div>
+
+<section class="lookup" id="lookup">
+  <div class="wrap">
+    <h2>Paying for one? Look it up.</h2>
+    <p class="sub">Type any YC AI startup from 2024 on, or the job you need done.</p>
+    <div class="search">
+      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A name, or a job like &ldquo;bookkeeping&rdquo;">
+      <ul class="opts" id="opts" role="listbox" hidden></ul>
+    </div>
+    <p class="tryline">Or <button type="button" id="rand">show me a random one</button>.</p>
+
+    <div class="result" id="result" hidden aria-live="polite">
+      <div class="who">
+        <h3 id="r-name"></h3>
+        <p class="meta" id="r-meta"></p>
+        <p class="one" id="r-one"></p>
+        <p class="job" id="r-job"></p>
+      </div>
+      <div class="verdict" id="r-verdict">
+        <p class="v" id="r-v"></p>
+        <div class="skill" id="r-skill"></div>
+        <p class="fine">The verdict is Claude Haiku's judgement from the startup's one-line description, not a test of the product. Every label is in the repo's <code>data/</code> to check.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section" id="skills">
+    <h2>10 jobs, 377 startups, one free skill each.</h2>
+    <p class="sub">Each skill does the core job a group of startups sells, on your own files, inside your own Claude Code or Codex. Each was run on a real input before shipping, and that run is in the repo.</p>
+    <div class="ledger" id="ledger">
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/evals"><span class="n">69<small>startups</small></span><span><span class="cmd">/evals</span><span class="job">Test and grade an AI prompt or agent</span></span><span class="proof"><span>Tested on this repo's own labelling prompt.</span> Scored it 13/20 and found 3 real bugs, since fixed.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/due-diligence"><span class="n">54<small>startups</small></span><span><span class="cmd">/due-diligence</span><span class="job">A sourced memo on a company or market</span></span><span class="proof"><span>Tested on the agent-evals market.</span> A memo with 6 acquisitions and the funding rounds, every number linked.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/outbound"><span class="n">48<small>startups</small></span><span><span class="cmd">/outbound</span><span class="job">Research prospects, draft outreach. Never sends.</span></span><span class="proof"><span>Tested on two real YC dev-tool startups.</span> 2 drafts with sourced hooks; 3 other candidates rejected, with reasons.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/security-audit"><span class="n">44<small>startups</small></span><span><span class="cmd">/security-audit</span><span class="job">Secrets, vulnerable code, CI and agent risks</span></span><span class="proof"><span>Tested on a public open-source repo.</span> Found 5 high, 3 medium, 6 low, each with a file and line. All highs are now fixed.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/bookkeeper"><span class="n">43<small>startups</small></span><span><span class="cmd">/bookkeeper</span><span class="job">Categorize a statement, reconcile, monthly summary</span></span><span class="proof"><span>Tested on a statement with a planted duplicate.</span> Caught the duplicate; the balance check passed.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/contract-review"><span class="n">35<small>startups</small></span><span><span class="cmd">/contract-review</span><span class="job">What you're signing, clause by clause</span></span><span class="proof"><span>Tested on a contract with 8 one-sided clauses.</span> Flagged all 8, with a counter-ask for each.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/data-analyst"><span class="n">34<small>startups</small></span><span><span class="cmd">/data-analyst</span><span class="job">Answer questions over a CSV or database</span></span><span class="proof"><span>Tested on this repo's own data.</span> An answer, a chart, a significance test, and the caveats.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/reg-watch"><span class="n">21<small>startups</small></span><span><span class="cmd">/reg-watch</span><span class="job">Which rules apply, what changed, what to do</span></span><span class="proof"><span>Tested on a student's resume app in India.</span> The DPDP Act mapped section by section, with dates.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/tutor"><span class="n">19<small>startups</small></span><span><span class="cmd">/tutor</span><span class="job">Lessons and quizzes from your own material</span></span><span class="proof"><span>Tested on Bayes' theorem before an exam.</span> Checked what was already known before teaching.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/doc-extract"><span class="n">10<small>startups</small></span><span><span class="cmd">/doc-extract</span><span class="job">A folder of PDFs in, one clean table out</span></span><span class="proof"><span>Tested on 4 invoices, one with a wrong total.</span> Caught the wrong total.</span></a>
+    </div>
+  </section>
+
+  <section class="section install" id="install">
+    <div>
+      <h2>Two lines. Every skill.</h2>
+      <p class="sub">Links all ten into Claude Code (<code>~/.claude/skills</code>) and Codex (<code>~/.agents/skills</code>). A skill you already have with the same name is left alone. <code>--remove</code> takes them out again.</p>
+    </div>
+    <div class="term">
+      <button class="copy" type="button" id="copy">Copy</button>
+      <div><span class="p">$ </span><span class="c" id="cmd1">git clone https://github.com/saksham10arora-dotcom/everything-ai ~/everything-ai</span></div>
+      <div><span class="p">$ </span><span class="c" id="cmd2">python3 ~/everything-ai/scripts/install.py</span></div>
+      <p class="after">Then, in any project: <code>/bookkeeper statement.csv</code>, <code>/contract-review offer.pdf</code>, <code>/evals my prompt in app.py</code>.</p>
+    </div>
+  </section>
+
+  <section class="section split">
+    <div>
+      <h3><em>129</em> you already have.</h3>
+      <p>Coding agents (51), app builders (33), test writing (18), incident debugging (14), codebase explanations (7) and code review (6). Claude Code and Codex already do these jobs, so there are no skills for them here.</p>
+    </div>
+    <div>
+      <h3><em class="dim">529</em> no prompt replaces.</h3>
+      <p>AI chips and infrastructure, robots and hardware, drug discovery, healthcare and insurance operations tied to regulated systems, government and energy. Their value is in hardware, proprietary data, licences or contracts.</p>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <h2>How it was made, and what it isn't.</h2>
+    <p class="sub">All 6,413 companies in YC's public directory, via the <a href="https://github.com/yc-oss/api">yc-oss API</a>. The AI startups are the batches from 2024 on whose one-liner or tags mention AI, LLMs or agents. Claude Haiku labelled each one with its job, its customer, and whether one person could run the core workflow. The labelling prompt was itself tested with <code>/evals</code> first: it scored 13/20, three bugs were fixed, and everything was relabelled.</p>
+    <ul class="limits">
+      <li><b>The labels are model judgements, not tests.</b> Nobody rebuilt 1,617 products. "Partly" is a broad middle, and some calls are debatable.</li>
+      <li><b>One run per skill is a demo, not a benchmark.</b></li>
+      <li><b>These are personal-use versions.</b> They don't replace a company's integrations, scale, support or accountability.</li>
+      <li><b>Not legal, financial or tax advice.</b> The skills that touch those areas say so, and say when to ask a professional.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>MIT. Company names and one-liners come from YC's public directory and belong to those companies.</span>
+    <span>By <a href="https://saksham.digital">Saksham Arora</a> · <a href="https://github.com/saksham10arora-dotcom/everything-ai">Source</a></span>
+  </footer>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+  const REPO = "https://github.com/saksham10arora-dotcom/everything-ai";
+  const VERDICT = {
+    y: "One person can rebuild this with an AI agent.",
+    p: "Your agent can run the core workflow. The product adds integrations, data and support.",
+    n: "Can't be rebuilt this way. The value is usually in hardware, data, licences or contracts."
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let D = null, rows = [], groups = { y: [], p: [], n: [] };
+  const charts = [];
+  const tip = document.getElementById("tip");
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let selected = -1;
+
+  // ---------- unit chart ----------
+  function layout(c) {
+    const w = c.canvas.clientWidth, big = groups.p.length;
+    const pitch = w < 500 ? 5 : 6.5;
+    const colsMax = Math.max(1, Math.floor(w / pitch));
+    const R = Math.ceil(big / colsMax);
+    c.pitch = pitch; c.R = R;
+    c.h = R * pitch;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    c.canvas.style.height = c.h + "px";
+    c.canvas.width = Math.round(w * dpr); c.canvas.height = Math.round(c.h * dpr);
+    c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.pos = c.ids.map((_, i) => [Math.floor(i / R) * pitch + pitch / 2, (i % R) * pitch + pitch / 2]);
+  }
+  function draw(c, t) {
+    const { ctx, pitch } = c, r = pitch * 0.36;
+    ctx.clearRect(0, 0, c.canvas.width, c.canvas.height);
+    ctx.fillStyle = c.color;
+    c.ids.forEach((id, i) => {
+      const [x, y] = c.pos[i];
+      const k = t >= 1 ? 1 : ease(Math.min(1, Math.max(0, (t * 1.6) - (i / c.ids.length) * 0.6)));
+      if (k <= 0) return;
+      const s = id === selected ? r * 2.2 : r * k;
+      ctx.beginPath(); ctx.arc(x, y, s, 0, 6.2832); ctx.fill();
+    });
+    if (selected >= 0) {
+      const i = c.ids.indexOf(selected);
+      if (i >= 0) { const [x, y] = c.pos[i]; ctx.strokeStyle = css("--yes"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, 6.2832); ctx.stroke(); }
+    }
+  }
+  const ease = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  function hit(c, e) {
+    const b = c.canvas.getBoundingClientRect();
+    const col = Math.floor((e.clientX - b.left) / c.pitch), row = Math.floor((e.clientY - b.top) / c.pitch);
+    if (row < 0 || row >= c.R || col < 0) return -1;
+    const i = col * c.R + row;
+    return i < c.ids.length ? c.ids[i] : -1;
+  }
+  function initCharts() {
+    document.querySelectorAll("canvas[data-g]").forEach(cv => {
+      const g = cv.dataset.g;
+      const c = { canvas: cv, ctx: cv.getContext("2d"), ids: groups[g], color: css(g === "y" ? "--yes" : g === "p" ? "--partly" : "--no") };
+      charts.push(c); layout(c);
+      cv.addEventListener("mousemove", e => {
+        const id = hit(c, e);
+        if (id < 0) { tip.classList.remove("on"); return; }
+        const r = rows[id];
+        tip.innerHTML = "";
+        const b = document.createElement("b"); b.textContent = r[0];
+        tip.append(b, document.createTextNode(r[3]));
+        const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 12);
+        tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
+        tip.classList.add("on");
+      });
+      cv.addEventListener("mouseleave", () => tip.classList.remove("on"));
+      cv.addEventListener("click", e => { const id = hit(c, e); if (id >= 0) { show(id); document.getElementById("lookup").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } });
+    });
+    if (reduce) { charts.forEach(c => draw(c, 1)); return; }
+    const t0 = performance.now(), dur = 1700;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      charts.forEach(c => draw(c, t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(c => { layout(c); draw(c, 1); }), 120); });
+
+  // ---------- lookup ----------
+  const q = document.getElementById("q"), opts = document.getElementById("opts");
+  let matches = [], active = -1;
+  function search(s) {
+    s = s.trim().toLowerCase();
+    if (!s) return [];
+    const a = [], b = [], c = [];
+    rows.forEach((r, i) => {
+      const n = r[0].toLowerCase();
+      if (n.startsWith(s)) a.push(i);
+      else if (n.includes(s)) b.push(i);
+      else if (r[3].toLowerCase().includes(s) || (D.jobs[r[4]] || "").toLowerCase().includes(s)) c.push(i);
+    });
+    return a.concat(b, c).slice(0, 8);
+  }
+  function render() {
+    opts.innerHTML = "";
+    matches.forEach((id, k) => {
+      const li = document.createElement("li");
+      li.id = "o" + k; li.setAttribute("role", "option"); li.setAttribute("aria-selected", k === active);
+      const n = document.createElement("span"); n.textContent = rows[id][0];
+      const s = document.createElement("small"); s.textContent = rows[id][3];
+      li.append(n, s);
+      li.addEventListener("mousedown", e => { e.preventDefault(); show(id); close(); });
+      opts.append(li);
+    });
+    const open = matches.length > 0;
+    opts.hidden = !open; q.setAttribute("aria-expanded", open);
+    if (active >= 0) q.setAttribute("aria-activedescendant", "o" + active); else q.removeAttribute("aria-activedescendant");
+  }
+  function close() { matches = []; active = -1; render(); }
+  q.addEventListener("input", () => { matches = search(q.value); active = matches.length ? 0 : -1; render(); });
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" && matches.length) { active = (active + 1) % matches.length; render(); e.preventDefault(); }
+    else if (e.key === "ArrowUp" && matches.length) { active = (active - 1 + matches.length) % matches.length; render(); e.preventDefault(); }
+    else if (e.key === "Enter" && active >= 0) { show(matches[active]); close(); e.preventDefault(); }
+    else if (e.key === "Escape") close();
+  });
+  q.addEventListener("blur", () => setTimeout(close, 100));
+  document.getElementById("rand").addEventListener("click", () => show(Math.floor(Math.random() * rows.length)));
+
+  function show(id) {
+    const r = rows[id];
+    selected = id; charts.forEach(c => draw(c, 1));
+    q.value = r[0];
+    document.getElementById("r-name").textContent = r[0];
+    const meta = document.getElementById("r-meta"); meta.textContent = r[2] + " · ";
+    const yc = document.createElement("a"); yc.href = "https://www.ycombinator.com/companies/" + encodeURIComponent(r[1]); yc.textContent = "YC profile"; yc.rel = "noopener"; meta.append(yc);
+    document.getElementById("r-one").textContent = "“" + r[3] + "”";
+    document.getElementById("r-job").textContent = "The job: " + (D.jobs[r[4]] || r[4]) + ".";
+    document.getElementById("r-verdict").dataset.v = r[5];
+    document.getElementById("r-v").textContent = VERDICT[r[5]];
+    const sk = document.getElementById("r-skill"); sk.innerHTML = "";
+    const skill = D.skills[r[4]];
+    if (skill) {
+      const p = document.createElement("p"); p.textContent = "The free skill for this job: ";
+      const a = document.createElement("a"); a.className = "cmd"; a.href = REPO + "/blob/main/skills/" + skill + "/SKILL.md"; a.textContent = "/" + skill;
+      p.append(a);
+      const n = D.counts.per_skill[skill];
+      const p2 = document.createElement("p"); p2.className = "fine"; p2.style.marginTop = ".35rem";
+      p2.textContent = n + " YC startups sell this job. " + (r[5] === "n" ? "This one adds more than the skill can do, but the skill covers the core workflow." : "Install it with the two lines below.");
+      sk.append(p, p2);
+    } else if (D.native.includes(r[4])) {
+      sk.textContent = "Claude Code and Codex already do this job out of the box.";
+    } else {
+      const p = document.createElement("p"); p.textContent = "No skill for this job yet. ";
+      const a = document.createElement("a"); a.href = REPO + "/issues/new?title=" + encodeURIComponent("Skill request: " + (D.jobs[r[4]] || r[4])); a.textContent = "Vote for it";
+      p.append(a, document.createTextNode("."));
+      sk.append(p);
+    }
+    document.getElementById("result").hidden = false;
+    history.replaceState(null, "", "#" + r[1]);
+  }
+
+  // ---------- copy ----------
+  document.getElementById("copy").addEventListener("click", async e => {
+    const t = document.getElementById("cmd1").textContent + "\n" + document.getElementById("cmd2").textContent + "\n";
+    try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select and copy"; }
+    setTimeout(() => e.target.textContent = "Copy", 1600);
+  });
+
+  fetch("data.json").then(r => r.json()).then(d => {
+    D = d; rows = d.rows;
+    rows.forEach((r, i) => groups[r[5]].push(i));
+    // inside each group, the startups with a free skill here come first
+    for (const g in groups) groups[g].sort((a, b) => (D.skills[rows[b][4]] ? 1 : 0) - (D.skills[rows[a][4]] ? 1 : 0) || a - b);
+    initCharts();
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h) { const id = rows.findIndex(r => r[1] === h); if (id >= 0) show(id); }
+  });
+})();
+</script>
+</body>
+</html>
