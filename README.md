@@ -1,4 +1,4 @@
-<p align="center"><a href="https://yc-fyi.vercel.app/"><img src="docs/demo.gif" width="860" alt="The everything-ai site: 1,617 dots, one per YC AI startup, split 8%, 59% and 33%. Clicking Bookkeeping lists the startups selling that job; picking one shows its verdict and the free /bookkeeper skill."></a></p>
+<p align="center"><a href="https://yc-fyi.vercel.app/"><img src="docs/demo.gif" width="860" alt="The everything-ai site in YC orange: a startup split into the layers your agent can do and the layers you pay for"></a></p>
 
 # everything-ai
 
