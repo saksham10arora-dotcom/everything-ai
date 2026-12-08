@@ -37,6 +37,8 @@ def build():
         "jobs": jobs,
         "skills": SKILLS,
         "native": sorted(NATIVE),
+        # per job: what one person's agent can do vs what the product adds (labels by Claude Haiku)
+        "teardown": json.load(open(os.path.join(DATA, "teardown.json"))),
         "counts": {"total": len(rows), "yes": solo["y"], "partly": solo["p"], "no": solo["n"],
                    "per_skill": dict(per_skill),
                    "native": sum(1 for r in rows if r[4] in NATIVE)},

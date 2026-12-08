@@ -4,48 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>everything-ai: YC's 1,617 AI startups, taken apart</title>
-<meta name="description" content="2 in 3 of YC's AI startups sell a workflow your agent can already run. Look up any of them, and get the free Claude Code and Codex skills that do the job.">
+<meta name="description" content="2 in 3 of YC's AI startups sell a workflow your agent can already run. Take any of them apart, and get the free Claude Code and Codex skills that do the job.">
 <meta property="og:title" content="YC's 1,617 AI startups, taken apart">
-<meta property="og:description" content="2 in 3 sell a workflow your agent can already run. Look one up, get the free skill.">
+<meta property="og:description" content="2 in 3 sell a workflow your agent can already run. Take one apart, get the free skill.">
 <meta property="og:image" content="https://saksham.digital/everything-ai/og.png">
 <meta property="og:url" content="https://saksham.digital/everything-ai/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://saksham.digital/everything-ai/og.png">
 <link rel="canonical" href="https://saksham.digital/everything-ai/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d33a8'/%3E%3Ccircle cx='5' cy='8' r='2' fill='%23d4f25a'/%3E%3Ccircle cx='11' cy='8' r='2' fill='%23f2f4fb'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23121a3d'/%3E%3Crect x='3' y='9' width='10' height='3' fill='%234d63e0'/%3E%3Crect x='3' y='4' width='10' height='3' fill='%23d4f25a'/%3E%3C/svg%3E">
 <script>if (location.hostname === "blog.saksham.digital") location.replace("https://saksham.digital/everything-ai/" + location.search + location.hash);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: oklch(0.31 0.16 266);
-  --bg-deep: oklch(0.24 0.12 266);
-  --line: oklch(0.45 0.13 266);
+  --bg: oklch(0.17 0.05 266);
+  --bg-2: oklch(0.22 0.075 266);
+  --cobalt: oklch(0.46 0.2 266);
+  --line: oklch(0.36 0.1 266);
   --ink: oklch(0.97 0.01 266);
-  --ink-soft: oklch(0.86 0.04 266);
-  --ink-dim: oklch(0.74 0.06 266);
+  --ink-soft: oklch(0.85 0.04 266);
+  --ink-dim: oklch(0.7 0.06 266);
   --yes: oklch(0.91 0.19 124);
   --partly: oklch(0.93 0.03 266);
-  --no: oklch(0.55 0.1 266);
+  --no: oklch(0.52 0.12 266);
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --sans: "Bricolage Grotesque", system-ui, sans-serif;
-  --wrap: min(1120px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
-  --z-sticky: 10; --z-popover: 20; --z-tooltip: 30;
+  --wrap: min(1240px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --z-popover: 20; --z-tooltip: 30;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; font-variation-settings: "wdth" 100; }
+body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--yes); }
 :focus-visible { outline: 2px solid var(--yes); outline-offset: 3px; }
 .wrap { width: var(--wrap); margin-inline: auto; }
-h1, h2, h3 { margin: 0; line-height: 1.02; text-wrap: balance; font-variation-settings: "wdth" 80; }
+h1, h2, h3 { margin: 0; line-height: 1.0; text-wrap: balance; font-variation-settings: "wdth" 80; }
 p { margin: 0; text-wrap: pretty; max-width: 66ch; }
 code, .cmd { font-family: var(--mono); font-size: 0.88em; }
+ul { margin: 0; padding: 0; list-style: none; }
 
-/* top bar */
+/* blueprint backdrop */
+.top { position: relative; isolation: isolate; }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(oklch(1 0 0 / 0.05) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px; background-position: -1px -1px;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+
 .bar { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; font-size: 0.95rem; }
 .bar .mark { font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
 .bar .mark span { color: var(--yes); }
@@ -53,90 +62,111 @@ code, .cmd { font-family: var(--mono); font-size: 0.88em; }
 .bar nav a { text-decoration: none; color: var(--ink-soft); }
 
 /* hero */
-.hero { padding-block: clamp(2rem, 6vh, 4.5rem) 0; }
-.hero h1 { font-size: clamp(2.75rem, 8.2vw, 6rem); font-weight: 760; letter-spacing: -0.035em; max-width: 16ch; }
-.hero .hook { margin-top: clamp(1.25rem, 3vw, 2rem); font-size: clamp(1.35rem, 2.9vw, 2.1rem); line-height: 1.2; font-weight: 450; max-width: 30ch; letter-spacing: -0.01em; }
+.hero { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: clamp(1rem, 4vh, 3rem) clamp(2rem, 5vw, 3.5rem); align-items: start; }
+.hero h1 { font-size: clamp(2.75rem, 5.7vw, 5.4rem); font-weight: 770; letter-spacing: -0.035em; }
+.hero .hook { margin-top: 1.25rem; font-size: clamp(1.3rem, 2.3vw, 1.85rem); line-height: 1.2; font-weight: 450; max-width: 24ch; letter-spacing: -0.01em; }
 .hero .hook b { color: var(--yes); font-weight: 700; }
-.hero .lede { margin-top: 1.25rem; color: var(--ink-soft); max-width: 58ch; }
+.hero .lede { margin-top: 1rem; color: var(--ink-soft); max-width: 50ch; font-size: 1rem; }
 
-/* unit chart */
-.chart { margin-top: 2rem; display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); position: relative; }
-.row { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: center; }
-.row .lab { display: grid; gap: 0.15rem; }
-.row .pct { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 760; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
-.row[data-g="y"] .pct { color: var(--yes); }
-.row[data-g="n"] .pct { color: var(--ink-dim); }
-.row .what { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.35; }
-.row canvas { width: 100%; display: block; cursor: crosshair; }
-.tip { position: fixed; z-index: var(--z-tooltip); pointer-events: none; background: var(--ink); color: var(--bg-deep); padding: 0.55rem 0.75rem; max-width: 19rem; font-size: 0.85rem; line-height: 1.35; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.ask { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.ask-h { display: block; font-size: 1.15rem; font-weight: 680; margin-bottom: 0.65rem; }
+.search { position: relative; }
+.search input { width: 100%; font: inherit; font-size: clamp(1.1rem, 1.7vw, 1.3rem); padding: 0.9rem 1.05rem; border: 2px solid var(--ink); background: #fff; color: var(--bg); border-radius: 0; }
+.search input::placeholder { color: oklch(0.5 0.06 266); }
+.search input:focus { outline: none; box-shadow: 0 0 0 4px oklch(0.91 0.19 124 / 0.9); }
+.opts { color: var(--bg); position: absolute; z-index: var(--z-popover); left: 0; right: 0; top: 100%; background: #fff; border: 2px solid var(--ink); border-top: 0; max-height: 21rem; overflow: auto; }
+.opts[hidden] { display: none; }
+.opts li { padding: 0.6rem 1.05rem; cursor: pointer; display: grid; }
+.opts li small { color: oklch(0.45 0.06 266); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opts li[aria-selected="true"] { background: oklch(0.93 0.04 266); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+.chips button { font: inherit; font-size: 0.9rem; color: var(--ink); background: oklch(0.17 0.05 266 / 0.6); border: 1px solid var(--line); padding: 0.4rem 0.8rem; cursor: pointer; transition: border-color .15s, color .15s; }
+.chips button:hover { border-color: var(--yes); color: var(--yes); }
+.chips #rand { border-style: dashed; }
+.note { margin-top: 0.8rem; font-size: 0.85rem; color: var(--ink-dim); max-width: 52ch; }
+.cta { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; }
+.btn { display: inline-block; background: var(--yes); color: var(--bg); font-weight: 700; text-decoration: none; padding: 0.75rem 1.2rem; }
+.btn:hover { color: var(--bg); background: oklch(0.95 0.17 124); }
+.micro { font-size: 0.86rem; color: var(--ink-soft); }
+
+/* the teardown */
+.bench { position: relative; }
+.stage { position: relative; height: clamp(460px, 44vw, 560px); perspective: 1800px; perspective-origin: 50% 30%; }
+.slab { position: absolute; left: 50%; top: 60%; width: 0; height: 0; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--n, 6) * var(--gap) * -0.5)); transition: transform 1s var(--ease); --gap: 9px; }
+.slab.open { --gap: 54px; }
+.sway { position: absolute; transform-style: preserve-3d; transform: rotateX(57deg) rotateZ(-40deg); animation: sway 11s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotateX(58deg) rotateZ(-46deg); } to { transform: rotateX(54deg) rotateZ(-34deg); } }
+.layer { position: absolute; width: var(--lw, 270px); height: var(--lh, 172px); left: calc(var(--lw, 270px) / -2); top: calc(var(--lh, 172px) / -2);
+  transform: translateZ(calc(var(--i) * var(--gap))); transition: transform 1s var(--ease) calc(var(--i) * 55ms), opacity .4s;
+  border: 1.5px solid; display: grid; align-content: end; padding: 0.8rem 0.95rem; backface-visibility: visible; }
+.slab:not(.open) .layer { transition-delay: calc((var(--n) - var(--i)) * 25ms); }
+.layer.pay { background: oklch(0.3 0.13 266 / 0.92); border-color: oklch(0.62 0.15 266); color: var(--ink); box-shadow: 0 0 0 1px oklch(0 0 0 / 0.2), 0 18px 40px -10px oklch(0 0 0 / 0.6); }
+.layer.agent { background: oklch(0.91 0.19 124 / 0.9); border-color: oklch(0.97 0.12 124); color: var(--bg); box-shadow: 0 0 28px -4px oklch(0.91 0.19 124 / 0.55); }
+.layer .t { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; opacity: 0.8; }
+.layer b { font-size: 1.05rem; line-height: 1.15; font-weight: 700; }
+.layer.face { background: var(--ink); color: var(--bg); border-color: #fff; align-content: start; box-shadow: 0 24px 60px -12px oklch(0 0 0 / 0.7); }
+.face .dots { display: flex; gap: 5px; margin-bottom: 0.7rem; }
+.face .dots i { width: 8px; height: 8px; border-radius: 50%; background: oklch(0.8 0.03 266); }
+.face .nm { font-size: 1.55rem; font-weight: 780; line-height: 1; letter-spacing: -0.02em; font-variation-settings: "wdth" 80; }
+.face .ol { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.3; color: oklch(0.38 0.07 266); }
+.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.leaders path { fill: none; stroke-width: 1.25; stroke-dasharray: 4 3; }
+.leaders circle { stroke: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.lab2 { position: absolute; width: 9.5rem; font-size: 0.86rem; line-height: 1.25; transform: translateY(-50%); opacity: 0; transition: opacity .5s; }
+.lab2.l { left: 0; text-align: right; }
+.lab2.r { right: 0; }
+.lab2 .k { display: block; font-size: 0.7rem; font-weight: 650; letter-spacing: 0.03em; }
+.lab2.agent .k { color: var(--yes); }
+.lab2.pay .k { color: var(--ink-dim); }
+.stage.labelled .lab2 { opacity: 1; transition-delay: .55s; }
+.stage.labelled .leaders { opacity: 1; transition: opacity .5s .55s; }
+.leaders { opacity: 0; }
+
+.info { margin-top: 0.25rem; border-top: 1px solid var(--line); padding-top: 1.1rem; display: grid; gap: 0.7rem; }
+.info .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.9rem; }
+.info h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 760; letter-spacing: -0.02em; }
+.info .meta { font-size: 0.88rem; color: var(--ink-dim); }
+.info .demo { font-size: 0.78rem; color: var(--bg); background: var(--ink-soft); padding: 0.1rem 0.45rem; font-weight: 650; }
+.info .demo[hidden] { display: none; }
+.info .v { font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 650; line-height: 1.3; }
+.info[data-v="y"] .v { color: var(--yes); }
+.info .lists { display: none; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.92rem; }
+.info .lists .k { font-size: 0.72rem; font-weight: 650; display: block; margin-bottom: 0.2rem; }
+.info .lists .ag .k { color: var(--yes); }
+.info .lists .py .k { color: var(--ink-dim); }
+.info .skill .cmd { color: var(--yes); font-weight: 600; font-size: 1.02rem; }
+.info .row2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; justify-content: space-between; }
+.share { display: flex; gap: 0.5rem; }
+.share a, .share button { font: 600 0.86rem var(--sans); background: var(--ink); color: var(--bg); border: 0; padding: 0.45rem 0.8rem; cursor: pointer; text-decoration: none; }
+.share a:hover, .share button:hover { background: var(--yes); color: var(--bg); }
+.info .fine { font-size: 0.78rem; color: var(--ink-dim); }
+
+/* dot chart */
+.section { padding-block: clamp(4rem, 9vw, 6.5rem) 0; }
+.section h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); font-weight: 760; letter-spacing: -0.03em; max-width: 20ch; }
+.section .sub { margin-top: 0.9rem; color: var(--ink-soft); }
+.chart { margin-top: 2.25rem; display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); }
+.crow { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: center; }
+.crow .clab { display: grid; gap: 0.15rem; }
+.crow .pct { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 770; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+.crow[data-g="y"] .pct { color: var(--yes); }
+.crow[data-g="n"] .pct { color: var(--ink-dim); }
+.crow .what { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.35; }
+.crow canvas { width: 100%; display: block; cursor: crosshair; }
+.tip { position: fixed; z-index: var(--z-tooltip); pointer-events: none; background: var(--ink); color: var(--bg); padding: 0.55rem 0.75rem; max-width: 19rem; font-size: 0.85rem; line-height: 1.35; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
 .tip.on { opacity: 1; transform: none; }
 .tip b { display: block; font-size: 0.95rem; }
 .chart-note { color: var(--ink-dim); font-size: 0.85rem; }
 .coarse-ptr { display: none; }
 @media (hover: none) { .fine-ptr { display: none; } .coarse-ptr { display: inline; } }
 
-/* lookup */
-.lookup { background: var(--ink); color: var(--bg-deep); padding-block: clamp(2.5rem, 6vw, 4rem); }
-.lookup h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 760; letter-spacing: -0.03em; }
-.lookup .sub { margin-top: 0.75rem; color: oklch(0.38 0.08 266); }
-.search { position: relative; margin-top: 2rem; max-width: 44rem; }
-.search input { width: 100%; font: inherit; font-size: clamp(1.15rem, 2.4vw, 1.5rem); padding: 1rem 1.15rem; border: 2px solid var(--bg); background: #fff; color: var(--bg-deep); border-radius: 0; }
-.search input::placeholder { color: oklch(0.5 0.06 266); }
-.search input:focus { outline: none; box-shadow: 0 0 0 4px oklch(0.91 0.19 124 / 0.9); }
-.opts { color: var(--bg-deep); position: absolute; z-index: var(--z-popover); left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid var(--bg); border-top: 0; max-height: 22rem; overflow: auto; }
-.opts[hidden] { display: none; }
-.opts li { padding: 0.65rem 1.15rem; cursor: pointer; display: grid; gap: 0.05rem; }
-.opts li small { color: oklch(0.45 0.06 266); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.opts li[aria-selected="true"] { background: oklch(0.93 0.04 266); }
-.result { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
-.lookup[hidden] { display: none; }
-.result .who h3 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 740; letter-spacing: -0.02em; }
-.result .meta { margin-top: 0.3rem; font-size: 0.9rem; color: oklch(0.42 0.06 266); }
-.result .one { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; }
-.result .job { margin-top: 0.9rem; color: oklch(0.38 0.07 266); }
-.verdict { background: var(--bg); color: var(--ink); padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 0.9rem; align-content: start; }
-.verdict .v { font-size: clamp(1.35rem, 2.6vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.015em; }
-.verdict[data-v="y"] .v { color: var(--yes); }
-.verdict .skill { border-top: 1px solid var(--line); padding-top: 0.9rem; }
-.verdict .skill .cmd { display: inline-block; color: var(--yes); font-size: 1.05rem; font-weight: 600; }
-.verdict .fine { font-size: 0.8rem; color: var(--ink-dim); }
-
-
-
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.hero-grid .chart { margin: clamp(1.25rem, 3vw, 2rem) 0 0; }
-.hero-grid .row { grid-template-columns: 1fr; gap: 0.55rem; }
-.hero-grid .row .lab { grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center; }
-@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
-
-/* ask (lookup in the hero) */
-.ask { margin-top: clamp(2rem, 4vw, 2.75rem); max-width: 46rem; }
-.ask-h { display: block; font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 680; margin-bottom: 0.75rem; }
-.ask .search { margin-top: 0; }
-.ask .search input { border-color: var(--ink); }
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
-.chips button { font: inherit; font-size: 0.92rem; color: var(--ink); background: transparent; border: 1px solid var(--line); padding: 0.45rem 0.85rem; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
-.chips button:hover { border-color: var(--yes); color: var(--yes); }
-.chips #rand { border-style: dashed; }
-.ask .note { margin-top: 0.9rem; font-size: 0.85rem; color: var(--ink-dim); }
-.cta { margin-top: clamp(1.75rem, 3vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-.btn { display: inline-block; background: var(--yes); color: var(--bg-deep); font-weight: 700; text-decoration: none; padding: 0.75rem 1.2rem; }
-.btn:hover { color: var(--bg-deep); background: oklch(0.95 0.17 124); }
-.micro { font-size: 0.88rem; color: var(--ink-soft); }
-.lookup { margin-top: clamp(3rem, 7vw, 4.5rem); }
-.lookup .result { margin-top: 0; }
-.share { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-.share a, .share button { font: 600 0.9rem var(--sans); background: var(--ink); color: var(--bg-deep); border: 0; padding: 0.5rem 0.85rem; cursor: pointer; text-decoration: none; }
-.share a:hover, .share button:hover { background: var(--yes); color: var(--bg-deep); }
-
-/* skills ledger */
-.section { padding-block: clamp(4rem, 10vw, 7rem) 0; }
-.section h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 760; letter-spacing: -0.03em; max-width: 18ch; }
-.section .sub { margin-top: 0.9rem; color: var(--ink-soft); }
+/* ledger */
 .ledger { margin-top: 2.5rem; border-top: 1px solid var(--line); }
 .ledger a.item { display: grid; grid-template-columns: 5.5rem minmax(10rem, 13rem) 1fr; gap: 0 1.75rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line); text-decoration: none; align-items: baseline; transition: background .2s; }
-.ledger a.item:hover { background: var(--bg-deep); color: inherit; }
-.ledger .n { font-size: 2.1rem; font-weight: 760; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+.ledger a.item:hover { background: var(--bg-2); color: inherit; }
+.ledger .n { font-size: 2.1rem; font-weight: 770; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
 .ledger .n small { display: block; font-size: 0.72rem; font-weight: 400; letter-spacing: 0; color: var(--ink-dim); margin-top: 0.3rem; font-variation-settings: "wdth" 100; }
 .ledger .cmd { color: var(--yes); font-size: 1.05rem; font-weight: 600; }
 .ledger .job { display: block; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.35; margin-top: 0.2rem; }
@@ -145,116 +175,134 @@ code, .cmd { font-family: var(--mono); font-size: 0.88em; }
 
 /* install */
 .install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.term { background: var(--bg-deep); padding: 1.25rem 1.25rem 1rem; font-family: var(--mono); font-size: 0.9rem; line-height: 1.75; overflow-x: auto; position: relative; }
+.term { background: var(--bg-2); border: 1px solid var(--line); padding: 1.25rem 1.25rem 1rem; font-family: var(--mono); font-size: 0.88rem; line-height: 1.75; overflow-x: auto; position: relative; }
 .term > div { white-space: nowrap; }
 .term .p { color: var(--ink-dim); user-select: none; }
 .term .c { color: var(--yes); }
 .term .c2 { color: var(--ink); }
 .term .t-h { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-dim); margin-top: 0.6rem; }
 .term .t-h:first-of-type { margin-top: 0; }
-.copy { position: absolute; top: 0.75rem; right: 0.75rem; font: 600 0.8rem var(--sans); background: var(--ink); color: var(--bg-deep); border: 0; padding: 0.4rem 0.7rem; cursor: pointer; }
-.term .after { color: var(--ink-soft); margin-top: 0.6rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; }
+.copy { position: absolute; top: 0.75rem; right: 0.75rem; font: 600 0.8rem var(--sans); background: var(--ink); color: var(--bg); border: 0; padding: 0.4rem 0.7rem; cursor: pointer; }
+.term .after { color: var(--ink-soft); margin-top: 0.6rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; white-space: normal; }
 
-/* split */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
 .split h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 740; letter-spacing: -0.02em; }
 .split h3 em { font-style: normal; color: var(--yes); }
 .split h3 em.dim { color: var(--ink-dim); }
 .split p { margin-top: 0.9rem; color: var(--ink-soft); }
-
-.limits { margin-top: 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.85rem; max-width: 70ch; }
+.limits { margin-top: 1.5rem; display: grid; gap: 0.85rem; max-width: 70ch; }
 .limits li { color: var(--ink-soft); }
 .limits b { color: var(--ink); font-weight: 650; }
-
 footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
 
+@media (min-width: 981px) and (max-width: 1320px) {
+  .stage { --lw: 220px; --lh: 140px; }
+  .slab.open { --gap: 48px; }
+  .lab2 { width: 7.6rem; font-size: 0.8rem; }
+  .layer b { font-size: 0.95rem; }
+  .face .nm { font-size: 1.3rem; }
+}
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; }
+  .stage { height: 400px; --lw: 220px; --lh: 140px; }
+  .stage .labels, .stage .leaders { display: none; }
+  .slab.open { --gap: 46px; }
+  .info .lists { display: grid; }
+}
 @media (max-width: 760px) {
   .bar nav a.hide-s { display: none; }
-  .row { grid-template-columns: 1fr; gap: 0.6rem; }
-  .row .lab { grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center; }
-  .result, .install, .split { grid-template-columns: 1fr; }
+  .crow { grid-template-columns: 1fr; gap: 0.6rem; }
+  .crow .clab { grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center; }
+  .install, .split { grid-template-columns: 1fr; }
   .ledger a.item { grid-template-columns: 4.25rem 1fr; }
   .ledger .proof { grid-column: 2; margin-top: 0.4rem; }
+  .stage { height: 360px; --lw: 190px; --lh: 122px; }
+  .slab.open { --gap: 40px; }
+  .layer b { font-size: 0.92rem; }
+  .face .nm { font-size: 1.25rem; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .sway { animation: none; }
+}
 </style>
 </head>
 <body>
+<div class="top">
 <div class="wrap">
   <header class="bar">
     <a class="mark" href="./">everything<span>-</span>ai</a>
-    <nav><a href="#lookup">Look one up</a><a class="hide-s" href="#skills">Skills</a><a id="gh" href="https://github.com/saksham10arora-dotcom/everything-ai">GitHub</a></nav>
+    <nav><a href="#lookup">Take one apart</a><a class="hide-s" href="#skills">Skills</a><a id="gh" href="https://github.com/saksham10arora-dotcom/everything-ai">GitHub</a></nav>
   </header>
 
   <section class="hero">
-    <h1>YC's 1,617 AI startups, taken apart.</h1>
-    <div class="hero-grid">
-    <div class="hero-l">
-    <p class="hook"><b>2 in 3</b> sell a workflow your agent can already run.</p>
-    <p class="lede">I kept seeing AI startups sell what my own agent already does, so I sorted every one YC has funded since 2024 by the job it does. The jobs one person can run are here as free skills for Claude Code and Codex.</p>
+    <div>
+      <h1>YC's 1,617 AI startups, taken apart.</h1>
+      <p class="hook"><b>2 in 3</b> sell a workflow your agent can already run.</p>
+      <p class="lede">I kept seeing AI startups sell what my own agent already does, so I took apart every one YC has funded since 2024: the part your agent can do, and the part you actually pay for. The jobs one person can run are here as free skills for Claude Code and Codex.</p>
 
-    <div class="ask" id="lookup">
-      <label class="ask-h" for="q">Paying for one? Look it up.</label>
-      <div class="search">
-        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A startup, or a job">
-        <ul class="opts" id="opts" role="listbox" hidden></ul>
+      <div class="ask" id="lookup">
+        <label class="ask-h" for="q">Paying for one? Take it apart.</label>
+        <div class="search">
+          <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A startup, or a job">
+          <ul class="opts" id="opts" role="listbox" hidden></ul>
+        </div>
+        <div class="chips" aria-label="Try a job">
+          <button type="button" data-jobs="bookkeeping">Bookkeeping</button>
+          <button type="button" data-jobs="legal-research contract-review">Contracts</button>
+          <button type="button" data-jobs="agent-evals">AI evals</button>
+          <button type="button" data-jobs="sales-outreach lead-research">Sales outreach</button>
+          <button type="button" data-jobs="security-review">Security</button>
+          <button type="button" data-jobs="tutoring">Tutoring</button>
+          <button type="button" id="rand">Surprise me</button>
+        </div>
+        <p class="note">Verdicts are about the job a startup sells, not about the company. Each is Claude Haiku's read of the startup's one-liner.</p>
       </div>
-      <div class="chips" aria-label="Try a job">
-        <button type="button" data-jobs="bookkeeping">Bookkeeping</button>
-        <button type="button" data-jobs="legal-research contract-review">Contracts</button>
-        <button type="button" data-jobs="agent-evals">AI evals</button>
-        <button type="button" data-jobs="sales-outreach lead-research">Sales outreach</button>
-        <button type="button" data-jobs="security-review">Security</button>
-        <button type="button" data-jobs="tutoring">Tutoring</button>
-        <button type="button" id="rand">Surprise me</button>
+
+      <div class="cta">
+        <a class="btn" href="#install">Install all 10 skills</a>
+        <span class="micro">Free · MIT · no signup, no API key</span>
       </div>
-      <p class="note">Verdicts are about the job a startup sells, not about the company. Each is Claude Haiku's read of the startup's one-liner.</p>
     </div>
 
-    <div class="cta">
-      <a class="btn" href="#install">Install all 10 skills</a>
-      <span class="micro">Free · MIT · no signup, no API key · runs on your own files</span>
-    </div>
-    </div>
-      <figure class="chart" id="chart" aria-label="1,617 YC AI startups split into three groups">
-      <div class="row" data-g="y">
-        <div class="lab"><span class="pct">8%</span><span class="what">134 one person can rebuild whole, with an AI agent</span></div>
-        <canvas data-g="y" role="img" aria-label="134 startups one person can rebuild"></canvas>
+    <div class="bench">
+      <div class="stage" id="stage" aria-hidden="true">
+        <svg class="leaders" id="leaders"></svg>
+        <div class="slab" id="slab"><div class="sway" id="sway"></div></div>
+        <div class="labels" id="labels"></div>
       </div>
-      <div class="row" data-g="p">
-        <div class="lab"><span class="pct">59%</span><span class="what">954 where your agent runs the core workflow; you'd pay for integrations, data and support</span></div>
-        <canvas data-g="p" role="img" aria-label="954 startups whose core workflow one person can run"></canvas>
+      <div class="info" id="info" aria-live="polite">
+        <div class="head"><h3 id="r-name"></h3><span class="meta" id="r-meta"></span><span class="demo" id="r-demo">Example</span></div>
+        <p class="v" id="r-v"></p>
+        <div class="lists"><div class="ag"><span class="k">Your agent can do</span><ul id="r-ag"></ul></div><div class="py"><span class="k">You'd pay for</span><ul id="r-py"></ul></div></div>
+        <div class="row2"><div class="skill" id="r-skill"></div><div class="share"><a id="share-x" target="_blank" rel="noopener">Share on X</a><button type="button" id="share-copy">Copy link</button></div></div>
+        <p class="fine">The split is by job, written by Claude Haiku; the verdict is its read of the one-liner. Neither is a test of the product. All of it is in the repo's <code>data/</code>.</p>
       </div>
-      <div class="row" data-g="n">
-        <div class="lab"><span class="pct">33%</span><span class="what">529 that can't be rebuilt this way: chips, robots, biotech, regulated systems</span></div>
-        <canvas data-g="n" role="img" aria-label="529 startups that can't be rebuilt this way"></canvas>
-      </div>
-      <figcaption class="chart-note">Each dot is one startup. <span class="fine-ptr">Hover a dot to see the startup. Click it to look it up.</span><span class="coarse-ptr">Tap a dot to look that startup up.</span></figcaption>
-      </figure>
     </div>
   </section>
 </div>
-
-<section class="lookup" id="result-band" hidden>
-  <div class="wrap">
-    <div class="result" id="result" aria-live="polite">
-      <div class="who">
-        <h3 id="r-name"></h3>
-        <p class="meta" id="r-meta"></p>
-        <p class="one" id="r-one"></p>
-        <p class="job" id="r-job"></p>
-      </div>
-      <div class="verdict" id="r-verdict">
-        <p class="v" id="r-v"></p>
-        <div class="skill" id="r-skill"></div>
-        <div class="share"><a id="share-x" target="_blank" rel="noopener">Share on X</a><button type="button" id="share-copy">Copy link</button></div>
-        <p class="fine">Claude Haiku's judgement from the one-line description, not a test of the product. Every label is in the repo's <code>data/</code> to check.</p>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
 
 <div class="wrap">
+  <section class="section" id="all">
+    <h2>All 1,617, one dot each.</h2>
+    <div class="chart" id="chart" aria-label="1,617 YC AI startups split into three groups">
+      <div class="crow" data-g="y">
+        <div class="clab"><span class="pct">8%</span><span class="what">134 one person can rebuild whole, with an AI agent</span></div>
+        <canvas data-g="y" role="img" aria-label="134 startups one person can rebuild"></canvas>
+      </div>
+      <div class="crow" data-g="p">
+        <div class="clab"><span class="pct">59%</span><span class="what">954 where your agent runs the core workflow; you'd pay for integrations, data and support</span></div>
+        <canvas data-g="p" role="img" aria-label="954 startups whose core workflow one person can run"></canvas>
+      </div>
+      <div class="crow" data-g="n">
+        <div class="clab"><span class="pct">33%</span><span class="what">529 that can't be rebuilt this way: chips, robots, biotech, regulated systems</span></div>
+        <canvas data-g="n" role="img" aria-label="529 startups that can't be rebuilt this way"></canvas>
+      </div>
+      <p class="chart-note"><span class="fine-ptr">Hover a dot to see the startup. Click it to take it apart.</span><span class="coarse-ptr">Tap a dot to take that startup apart.</span></p>
+    </div>
+  </section>
+
   <section class="section" id="skills">
     <h2>10 jobs, 377 startups, one free skill each.</h2>
     <p class="sub">Each skill does the core job a group of startups sells, on your own files, inside your own Claude Code or Codex. Each was run on a real input before shipping, and that run is in the repo.</p>
@@ -301,7 +349,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
 
   <section class="section" id="method">
     <h2>How it was made, and what it isn't.</h2>
-    <p class="sub">All 6,413 companies in YC's public directory, via the <a href="https://github.com/yc-oss/api">yc-oss API</a>. The AI startups are the batches from 2024 on whose one-liner or tags mention AI, LLMs or agents. Claude Haiku labelled each one with its job, its customer, and whether one person could run the core workflow. The labelling prompt was itself tested with <code>/evals</code> first: it scored 13/20, three bugs were fixed, and everything was relabelled.</p>
+    <p class="sub">All 6,413 companies in YC's public directory, via the <a href="https://github.com/yc-oss/api">yc-oss API</a>. The AI startups are the batches from 2024 on whose one-liner or tags mention AI, LLMs or agents. Claude Haiku labelled each one with its job, its customer, and whether one person could run the core workflow, then split each of the 52 jobs into what your agent can do and what the product adds. The labelling prompt was itself tested with <code>/evals</code> first: it scored 13/20, three bugs were fixed, and everything was relabelled.</p>
     <ul class="limits">
       <li><b>The labels are model judgements, not tests.</b> Nobody rebuilt 1,617 products. "Partly" is a broad middle, and some calls are debatable.</li>
       <li><b>One run per skill is a demo, not a benchmark.</b></li>
@@ -314,6 +362,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
     <span>MIT. Company names and one-liners come from YC's public directory and belong to those companies.</span>
     <span>By <a href="https://saksham.digital">Saksham Arora</a> · <a href="https://github.com/saksham10arora-dotcom/everything-ai">Source</a></span>
   </footer>
+
 </div>
 
 <div class="tip" id="tip" role="tooltip"></div>
@@ -326,27 +375,139 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
     p: "Your agent can run the core workflow. The product adds integrations, data and support.",
     n: "Can't be rebuilt this way. The value is usually in hardware, data, licences or contracts."
   };
+  const SPLIT = { y: [4, 1], p: [3, 3], n: [1, 4] };
+  const DEMO = ["getbalance", "frizzle", "almond-2", "andco"];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let D = null, rows = [], groups = { y: [], p: [], n: [] };
+  const $ = id => document.getElementById(id);
+  let D = null, rows = [], groups = { y: [], p: [], n: [] }, selected = -1;
   const charts = [];
-  const tip = document.getElementById("tip");
+  const tip = $("tip");
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  let selected = -1;
 
-  // ---------- unit chart ----------
+  // ---------- teardown ----------
+  const stage = $("stage"), slab = $("slab"), sway = $("sway"), labels = $("labels"), leaders = $("leaders");
+  let layerEls = [], labelEls = [], swapTimer = 0;
+  function build(id) {
+    const r = rows[id], td = D.teardown[r[4]] || { agent: [], pay: [] };
+    const [na, np] = SPLIT[r[5]];
+    const agent = td.agent.slice(0, na), pay = td.pay.slice(0, np);
+    const stack = [...pay.slice().reverse().map(t => ["pay", t]), ...agent.slice().reverse().map(t => ["agent", t])];
+    sway.innerHTML = ""; labels.innerHTML = ""; layerEls = []; labelEls = [];
+    stack.forEach(([kind, text], i) => {
+      const L = document.createElement("div");
+      L.className = "layer " + kind; L.style.setProperty("--i", i);
+      const t = document.createElement("span"); t.className = "t"; t.textContent = kind === "agent" ? "your agent" : "you pay for";
+      const b = document.createElement("b"); b.textContent = text;
+      L.append(t, b); sway.append(L); layerEls.push(L);
+      const lab = document.createElement("div");
+      lab.className = "lab2 " + kind + (kind === "agent" ? " l" : " r");
+      const k = document.createElement("span"); k.className = "k"; k.textContent = kind === "agent" ? "your agent can" : "you'd pay for";
+      lab.append(k, document.createTextNode(text)); labels.append(lab); labelEls.push([lab, L, kind]);
+    });
+    const F = document.createElement("div");
+    F.className = "layer face"; F.style.setProperty("--i", stack.length);
+    F.innerHTML = '<div class="dots"><i></i><i></i><i></i></div>';
+    const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = r[0];
+    const ol = document.createElement("div"); ol.className = "ol"; ol.textContent = r[3];
+    F.append(nm, ol); sway.append(F); layerEls.push(F);
+    slab.style.setProperty("--n", stack.length + 1);
+    // the 2D lists (shown on small screens)
+    const fill = (ul, xs) => { ul.innerHTML = ""; xs.forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.append(li); }); };
+    fill($("r-ag"), agent); fill($("r-py"), pay);
+  }
+  function teardown(id) {
+    clearTimeout(swapTimer);
+    const first = !layerEls.length;
+    stage.classList.remove("labelled"); slab.classList.remove("open");
+    swapTimer = setTimeout(() => {
+      build(id);
+      void slab.offsetWidth;
+      requestAnimationFrame(() => { slab.classList.add("open"); stage.classList.add("labelled"); });
+    }, first || reduce ? 0 : 560);
+  }
+  function drawLeaders() {
+    if (!layerEls.length || getComputedStyle(labels).display === "none") return;
+    const s = stage.getBoundingClientRect();
+    let svg = "";
+    const lime = css("--yes"), dim = css("--ink-dim");
+    labelEls.forEach(([lab, L, kind]) => {
+      const b = L.getBoundingClientRect();
+      const y = b.top + b.height * 0.5 - s.top;
+      lab.style.top = y + "px";
+      const lw = lab.offsetWidth;
+      const left = kind === "agent";
+      const x1 = left ? lw + 8 : s.width - lw - 8;
+      const tx = left ? b.left - s.left + b.width * 0.2 : b.right - s.left - b.width * 0.2;
+      const ty = y;
+      const c = left ? lime : dim;
+      svg += `<path d="M${x1},${y} L${tx},${ty}" stroke="${c}"/><circle cx="${tx}" cy="${ty}" r="3" fill="${c}"/>`;
+    });
+    leaders.innerHTML = svg;
+  }
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  (function loop() { if (visible && !document.hidden) drawLeaders(); requestAnimationFrame(loop); })();
+
+  // demo cycle until the visitor picks one
+  let demoIdx = 0, demoTimer = 0, demoOn = true;
+  function demoNext() {
+    if (!demoOn) return;
+    const id = rows.findIndex(r => r[1] === DEMO[demoIdx % DEMO.length]);
+    demoIdx++;
+    if (id >= 0) show(id, { demo: true });
+    demoTimer = setTimeout(demoNext, 5200);
+  }
+  function stopDemo() { demoOn = false; clearTimeout(demoTimer); }
+
+  // ---------- info ----------
+  function show(id, o = {}) {
+    const r = rows[id];
+    if (!o.demo) stopDemo();
+    selected = id; charts.forEach(c => draw(c, 1));
+    teardown(id);
+    $("r-name").textContent = r[0];
+    const meta = $("r-meta"); meta.textContent = r[2] + " · ";
+    const yc = document.createElement("a"); yc.href = "https://www.ycombinator.com/companies/" + encodeURIComponent(r[1]); yc.textContent = "YC profile"; yc.rel = "noopener"; meta.append(yc);
+    $("r-demo").hidden = !o.demo;
+    $("info").dataset.v = r[5];
+    $("r-v").textContent = VERDICT[r[5]];
+    const sk = $("r-skill"); sk.innerHTML = "";
+    const skill = D.skills[r[4]];
+    if (skill) {
+      sk.append("Free skill for this job: ");
+      const a = document.createElement("a"); a.className = "cmd"; a.href = REPO + "/blob/main/skills/" + skill + "/SKILL.md"; a.textContent = "/" + skill; sk.append(a);
+    } else if (D.native.includes(r[4])) {
+      sk.textContent = "Claude Code and Codex already do this job.";
+    } else {
+      sk.append("No skill for this job yet. ");
+      const a = document.createElement("a"); a.href = REPO + "/issues/new?title=" + encodeURIComponent("Skill request: " + (D.jobs[r[4]] || r[4])); a.textContent = "Vote for it"; sk.append(a);
+    }
+    const link = "https://saksham.digital/everything-ai/s/" + r[1] + "/";
+    $("share-x").href = "https://x.com/intent/post?text=" + encodeURIComponent("Took " + r[0] + " apart on everything-ai: “" + VERDICT[r[5]] + "”") + "&url=" + encodeURIComponent(link);
+    $("share-copy").dataset.link = link;
+    if (!o.demo) {
+      q.value = r[0];
+      history.replaceState(null, "", "#" + r[1]);
+      if (o.scroll) {
+        const b = stage.getBoundingClientRect();
+        if (b.top < 0 || b.bottom > innerHeight) stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      }
+    }
+  }
+
+  // ---------- dot chart ----------
   function layout(c) {
     const w = c.canvas.clientWidth, big = groups.p.length;
     const pitch = w < 500 ? 5 : 6.5;
-    const colsMax = Math.max(1, Math.floor(w / pitch));
-    const R = Math.ceil(big / colsMax);
-    c.pitch = pitch; c.R = R;
-    c.h = R * pitch;
+    const R = Math.ceil(big / Math.max(1, Math.floor(w / pitch)));
+    c.pitch = pitch; c.R = R; c.h = R * pitch;
     const dpr = Math.min(2, devicePixelRatio || 1);
     c.canvas.style.height = c.h + "px";
     c.canvas.width = Math.round(w * dpr); c.canvas.height = Math.round(c.h * dpr);
     c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.pos = c.ids.map((_, i) => [Math.floor(i / R) * pitch + pitch / 2, (i % R) * pitch + pitch / 2]);
   }
+  const ease = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
   function draw(c, t) {
     const { ctx, pitch } = c, r = pitch * 0.36;
     ctx.clearRect(0, 0, c.canvas.width, c.canvas.height);
@@ -355,15 +516,11 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       const [x, y] = c.pos[i];
       const k = t >= 1 ? 1 : ease(Math.min(1, Math.max(0, (t * 1.6) - (i / c.ids.length) * 0.6)));
       if (k <= 0) return;
-      const s = id === selected ? r * 2.2 : r * k;
-      ctx.beginPath(); ctx.arc(x, y, s, 0, 6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, id === selected ? r * 2.2 : r * k, 0, 6.2832); ctx.fill();
     });
-    if (selected >= 0) {
-      const i = c.ids.indexOf(selected);
-      if (i >= 0) { const [x, y] = c.pos[i]; ctx.strokeStyle = css("--yes"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, 6.2832); ctx.stroke(); }
-    }
+    const i = c.ids.indexOf(selected);
+    if (i >= 0) { const [x, y] = c.pos[i]; ctx.strokeStyle = css("--yes"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, 6.2832); ctx.stroke(); }
   }
-  const ease = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
   function hit(c, e) {
     const b = c.canvas.getBoundingClientRect();
     const col = Math.floor((e.clientX - b.left) / c.pitch), row = Math.floor((e.clientY - b.top) / c.pitch);
@@ -379,30 +536,28 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       cv.addEventListener("mousemove", e => {
         const id = hit(c, e);
         if (id < 0) { tip.classList.remove("on"); return; }
-        const r = rows[id];
         tip.innerHTML = "";
-        const b = document.createElement("b"); b.textContent = r[0];
-        tip.append(b, document.createTextNode(r[3]));
-        const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 12);
-        tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
+        const b = document.createElement("b"); b.textContent = rows[id][0];
+        tip.append(b, document.createTextNode(rows[id][3]));
+        tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 12) + "px"; tip.style.top = (e.clientY + 16) + "px";
         tip.classList.add("on");
       });
       cv.addEventListener("mouseleave", () => tip.classList.remove("on"));
-      cv.addEventListener("click", e => { const id = hit(c, e); if (id >= 0) show(id, true); });
+      cv.addEventListener("click", e => { const id = hit(c, e); if (id >= 0) { show(id); stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); } });
     });
-    if (reduce) { charts.forEach(c => draw(c, 1)); return; }
-    const t0 = performance.now(), dur = 1700;
-    const step = now => {
-      const t = Math.min(1, (now - t0) / dur);
-      charts.forEach(c => draw(c, t));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    const io = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      if (reduce) { charts.forEach(c => draw(c, 1)); return; }
+      const t0 = performance.now();
+      const step = now => { const t = Math.min(1, (now - t0) / 1700); charts.forEach(c => draw(c, t)); if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    io.observe($("chart"));
   }
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => charts.forEach(c => { layout(c); draw(c, 1); }), 120); });
 
-  // ---------- lookup ----------
-  const q = document.getElementById("q"), opts = document.getElementById("opts");
+  // ---------- search ----------
+  const q = $("q"), opts = $("opts");
   let matches = [], active = -1;
   function search(s) {
     s = s.trim().toLowerCase();
@@ -414,7 +569,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       else if (n.includes(s)) b.push(i);
       else if (r[3].toLowerCase().includes(s) || (D.jobs[r[4]] || "").toLowerCase().includes(s)) c.push(i);
     });
-    return a.concat(b, c).slice(0, 8);
+    return a.concat(b, c).slice(0, 40);
   }
   function render() {
     opts.innerHTML = "";
@@ -424,90 +579,53 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       const n = document.createElement("span"); n.textContent = rows[id][0];
       const s = document.createElement("small"); s.textContent = rows[id][3];
       li.append(n, s);
-      li.addEventListener("mousedown", e => { e.preventDefault(); show(id, true); close(); });
+      li.addEventListener("mousedown", e => { e.preventDefault(); show(id, { scroll: true }); close(); });
       opts.append(li);
     });
     const open = matches.length > 0;
     opts.hidden = !open; q.setAttribute("aria-expanded", open);
-    if (active >= 0) q.setAttribute("aria-activedescendant", "o" + active); else q.removeAttribute("aria-activedescendant");
+    if (active >= 0) { q.setAttribute("aria-activedescendant", "o" + active); const el = $("o" + active); if (el) el.scrollIntoView({ block: "nearest" }); }
+    else q.removeAttribute("aria-activedescendant");
   }
   function close() { matches = []; active = -1; render(); }
+  q.addEventListener("focus", stopDemo);
   q.addEventListener("input", () => { matches = search(q.value); active = matches.length ? 0 : -1; render(); });
   q.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" && matches.length) { active = (active + 1) % matches.length; render(); e.preventDefault(); }
     else if (e.key === "ArrowUp" && matches.length) { active = (active - 1 + matches.length) % matches.length; render(); e.preventDefault(); }
-    else if (e.key === "Enter" && active >= 0) { show(matches[active], true); close(); e.preventDefault(); }
+    else if (e.key === "Enter" && active >= 0) { show(matches[active], { scroll: true }); close(); e.preventDefault(); }
     else if (e.key === "Escape") close();
   });
   q.addEventListener("blur", () => setTimeout(close, 100));
-  document.getElementById("rand").addEventListener("click", () => show(Math.floor(Math.random() * rows.length), true));
+  $("rand").addEventListener("click", () => show(Math.floor(Math.random() * rows.length), { scroll: true }));
   document.querySelectorAll(".chips button[data-jobs]").forEach(b => b.addEventListener("click", () => {
+    stopDemo();
     const jobs = b.dataset.jobs.split(" ");
     q.value = b.textContent; q.focus();
     matches = rows.map((r, i) => jobs.includes(r[4]) ? i : -1).filter(i => i >= 0);
     active = matches.length ? 0 : -1; render();
   }));
-  document.getElementById("share-copy").addEventListener("click", async e => {
+  $("share-copy").addEventListener("click", async e => {
     try { await navigator.clipboard.writeText(e.target.dataset.link); e.target.textContent = "Copied"; } catch { e.target.textContent = e.target.dataset.link; }
     setTimeout(() => e.target.textContent = "Copy link", 1600);
   });
-  fetch("https://api.github.com/repos/saksham10arora-dotcom/everything-ai").then(r => r.ok ? r.json() : null).then(d => {
-    if (d && d.stargazers_count >= 10) document.getElementById("gh").textContent = "GitHub \u2605 " + d.stargazers_count.toLocaleString("en-US");
-  }).catch(() => {});
-
-  function show(id, scroll) {
-    const r = rows[id];
-    selected = id; charts.forEach(c => draw(c, 1));
-    q.value = r[0];
-    document.getElementById("r-name").textContent = r[0];
-    const meta = document.getElementById("r-meta"); meta.textContent = r[2] + " · ";
-    const yc = document.createElement("a"); yc.href = "https://www.ycombinator.com/companies/" + encodeURIComponent(r[1]); yc.textContent = "YC profile"; yc.rel = "noopener"; meta.append(yc);
-    document.getElementById("r-one").textContent = "“" + r[3] + "”";
-    document.getElementById("r-job").textContent = "The job: " + (D.jobs[r[4]] || r[4]) + ".";
-    document.getElementById("r-verdict").dataset.v = r[5];
-    document.getElementById("r-v").textContent = VERDICT[r[5]];
-    const sk = document.getElementById("r-skill"); sk.innerHTML = "";
-    const skill = D.skills[r[4]];
-    if (skill) {
-      const p = document.createElement("p"); p.textContent = "The free skill for this job: ";
-      const a = document.createElement("a"); a.className = "cmd"; a.href = REPO + "/blob/main/skills/" + skill + "/SKILL.md"; a.textContent = "/" + skill;
-      p.append(a);
-      const n = D.counts.per_skill[skill];
-      const p2 = document.createElement("p"); p2.className = "fine"; p2.style.marginTop = ".35rem";
-      p2.textContent = n + " YC startups sell this job. " + (r[5] === "n" ? "This one adds more than the skill can do, but the skill covers the core workflow." : "Install all ten with one line, below.");
-      sk.append(p, p2);
-    } else if (D.native.includes(r[4])) {
-      sk.textContent = "Claude Code and Codex already do this job out of the box.";
-    } else {
-      const p = document.createElement("p"); p.textContent = "No skill for this job yet. ";
-      const a = document.createElement("a"); a.href = REPO + "/issues/new?title=" + encodeURIComponent("Skill request: " + (D.jobs[r[4]] || r[4])); a.textContent = "Vote for it";
-      p.append(a, document.createTextNode("."));
-      sk.append(p);
-    }
-    const link = "https://saksham.digital/everything-ai/s/" + r[1] + "/";
-    document.getElementById("share-x").href = "https://x.com/intent/post?text=" + encodeURIComponent("Looked up " + r[0] + " on everything-ai: \u201c" + VERDICT[r[5]] + "\u201d") + "&url=" + encodeURIComponent(link);
-    document.getElementById("share-copy").dataset.link = link;
-    const band = document.getElementById("result-band");
-    band.hidden = false;
-    history.replaceState(null, "", "#" + r[1]);
-    if (scroll) band.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  }
-
-  // ---------- copy ----------
-  document.getElementById("copy").addEventListener("click", async e => {
-    const t = document.getElementById("cmd1").textContent + "\n";
-    try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select and copy"; }
+  const cp = $("copy");
+  if (cp) cp.addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText($("cmd1").textContent + "\n"); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select and copy"; }
     setTimeout(() => e.target.textContent = "Copy", 1600);
   });
+  fetch("https://api.github.com/repos/saksham10arora-dotcom/everything-ai").then(r => r.ok ? r.json() : null).then(d => {
+    if (d && d.stargazers_count >= 10) $("gh").textContent = "GitHub ★ " + d.stargazers_count.toLocaleString("en-US");
+  }).catch(() => {});
 
   fetch("data.json").then(r => r.json()).then(d => {
     D = d; rows = d.rows;
     rows.forEach((r, i) => groups[r[5]].push(i));
-    // inside each group, the startups with a free skill here come first
     for (const g in groups) groups[g].sort((a, b) => (D.skills[rows[b][4]] ? 1 : 0) - (D.skills[rows[a][4]] ? 1 : 0) || a - b);
     initCharts();
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h) { const id = rows.findIndex(r => r[1] === h); if (id >= 0) show(id, true); }
+    const id = h ? rows.findIndex(r => r[1] === h) : -1;
+    if (id >= 0) show(id); else demoNext();
   });
 })();
 </script>

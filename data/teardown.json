@@ -1,0 +1,730 @@
+{
+ "agent-platform": {
+  "agent": [
+   "write agent code",
+   "call APIs as tools",
+   "draft system prompts",
+   "run local test loops"
+  ],
+  "pay": [
+   "hosted runtime uptime",
+   "sso and access control",
+   "prebuilt saas connectors",
+   "audit logs, permissions"
+  ]
+ },
+ "ai-infra": {
+  "agent": [
+   "write training scripts",
+   "profile gpu kernels",
+   "benchmark model latency",
+   "tune batch sizes"
+  ],
+  "pay": [
+   "reserved gpu clusters",
+   "custom silicon",
+   "multi-node scheduling",
+   "uptime on live traffic"
+  ]
+ },
+ "other": {
+  "agent": [
+   "scaffold a prototype",
+   "write the code",
+   "research the market",
+   "draft documentation"
+  ],
+  "pay": [
+   "proprietary domain data",
+   "vertical integrations",
+   "soc 2 compliance",
+   "liability for outputs"
+  ]
+ },
+ "robotics-hardware": {
+  "agent": [
+   "write control code",
+   "simulate robot motion",
+   "parse sensor logs",
+   "draft ros nodes"
+  ],
+  "pay": [
+   "physical robot hardware",
+   "plc integration",
+   "safety certification",
+   "on-site field support"
+  ]
+ },
+ "clinical-ops": {
+  "agent": [
+   "draft clinical notes",
+   "write appeal letters",
+   "parse payer policies",
+   "code claims from notes"
+  ],
+  "pay": [
+   "epic ehr write-back",
+   "hipaa baa and audits",
+   "live payer eligibility",
+   "claims clearinghouse"
+  ]
+ },
+ "agent-evals": {
+  "agent": [
+   "write eval scripts",
+   "log traces locally",
+   "score outputs with llms",
+   "build test datasets"
+  ],
+  "pay": [
+   "prod trace capture",
+   "sdk for many frameworks",
+   "hosted dashboards",
+   "alerts on regressions"
+  ]
+ },
+ "procurement-supply": {
+  "agent": [
+   "scrape supplier sites",
+   "compare quotes",
+   "draft rfq emails",
+   "model landed costs"
+  ],
+  "pay": [
+   "live carrier rate feeds",
+   "supplier network access",
+   "tms and erp sync",
+   "freight payment rails"
+  ]
+ },
+ "biotech-science": {
+  "agent": [
+   "search papers online",
+   "write analysis scripts",
+   "summarize assay results",
+   "draft experiment plans"
+  ],
+  "pay": [
+   "wet lab automation",
+   "licensed compound data",
+   "validated lab assays",
+   "fda submission support"
+  ]
+ },
+ "construction-realestate": {
+  "agent": [
+   "parse lease pdfs",
+   "build budget sheets",
+   "draft bid emails",
+   "track punch lists"
+  ],
+  "pay": [
+   "procore and yardi sync",
+   "site cameras and sensors",
+   "lien waiver workflows",
+   "contractor marketplace"
+  ]
+ },
+ "coding-agents": {
+  "agent": [
+   "run claude code locally",
+   "open and fix prs",
+   "write tests for fixes",
+   "parallel git worktrees"
+  ],
+  "pay": [
+   "sandboxed cloud runners",
+   "jira and linear hooks",
+   "repo permission controls",
+   "parallel agent scaling"
+  ]
+ },
+ "voice-agent": {
+  "agent": [
+   "write call flow logic",
+   "draft call scripts",
+   "build a webhook server",
+   "test with text scripts"
+  ],
+  "pay": [
+   "telephony and sip trunks",
+   "phone number porting",
+   "low call latency",
+   "tcpa and carrier rules"
+  ]
+ },
+ "fintech-banking": {
+  "agent": [
+   "reconcile ledgers",
+   "model cash flow",
+   "draft kyc checklists",
+   "parse bank statements"
+  ],
+  "pay": [
+   "state money licenses",
+   "bank and card rails",
+   "pci dss compliance",
+   "fraud loss liability"
+  ]
+ },
+ "security-review": {
+  "agent": [
+   "grep for secrets",
+   "read code for flaws",
+   "run semgrep or bandit",
+   "draft patch diffs"
+  ],
+  "pay": [
+   "exploit verification",
+   "continuous ci scanning",
+   "private vuln database",
+   "audit-ready reports"
+  ]
+ },
+ "bookkeeping": {
+  "agent": [
+   "categorize transactions",
+   "match invoices",
+   "draft tax workpapers",
+   "parse csv bank exports"
+  ],
+  "pay": [
+   "live bank feeds",
+   "licensed cpa review",
+   "tax filing liability",
+   "erp and payroll sync"
+  ]
+ },
+ "investing": {
+  "agent": [
+   "pull sec filings",
+   "build valuation models",
+   "summarize earnings calls",
+   "screen stocks"
+  ],
+  "pay": [
+   "licensed market data",
+   "private company data",
+   "brokerage execution",
+   "adviser compliance"
+  ]
+ },
+ "insurance-ops": {
+  "agent": [
+   "draft claim letters",
+   "summarize claim files",
+   "extract claim fields",
+   "check policy wording"
+  ],
+  "pay": [
+   "policy system sync",
+   "licensed adjuster review",
+   "claims payment rails",
+   "state filing compliance"
+  ]
+ },
+ "data-analysis": {
+  "agent": [
+   "write sql queries",
+   "build charts in python",
+   "profile datasets",
+   "explain anomalies"
+  ],
+  "pay": [
+   "warehouse connectors",
+   "governed metric layer",
+   "row-level permissions",
+   "scheduled dashboards"
+  ]
+ },
+ "legal-research": {
+  "agent": [
+   "summarize opinions",
+   "draft memo outlines",
+   "compare clauses",
+   "search public case law"
+  ],
+  "pay": [
+   "westlaw and lexis data",
+   "citator validity checks",
+   "privilege-safe hosting",
+   "malpractice liability"
+  ]
+ },
+ "app-builder": {
+  "agent": [
+   "scaffold full apps",
+   "write react components",
+   "run dev servers",
+   "deploy to vercel"
+  ],
+  "pay": [
+   "hosted backend and auth",
+   "managed database hosting",
+   "production uptime",
+   "built-in user analytics"
+  ]
+ },
+ "sales-outreach": {
+  "agent": [
+   "research prospects",
+   "draft cold emails",
+   "write follow-up copy",
+   "personalize openers"
+  ],
+  "pay": [
+   "crm and inbox sync",
+   "verified contact data",
+   "email deliverability",
+   "can-spam and gdpr"
+  ]
+ },
+ "video-creation": {
+  "agent": [
+   "write video scripts",
+   "cut clips with ffmpeg",
+   "generate captions",
+   "code remotion scenes"
+  ],
+  "pay": [
+   "generative video models",
+   "lip-sync and voice",
+   "gpu render capacity",
+   "licensed stock footage"
+  ]
+ },
+ "personal-assistant": {
+  "agent": [
+   "organize local notes",
+   "set reminders via cron",
+   "draft messages",
+   "summarize saved articles"
+  ],
+  "pay": [
+   "phone and sms access",
+   "bank and calendar sync",
+   "cross-app memory",
+   "always-on mobile app"
+  ]
+ },
+ "commerce-retail": {
+  "agent": [
+   "scrape competitor prices",
+   "build sales dashboards",
+   "draft product copy",
+   "write pricing models"
+  ],
+  "pay": [
+   "pos and inventory sync",
+   "live store inventory",
+   "payment processing",
+   "retailer price feeds"
+  ]
+ },
+ "compliance-monitoring": {
+  "agent": [
+   "parse regulation text",
+   "map controls to policies",
+   "draft audit evidence",
+   "summarize rule changes"
+  ],
+  "pay": [
+   "live regulatory feeds",
+   "cloud system connectors",
+   "auditor attestation",
+   "continuous control tests"
+  ]
+ },
+ "government": {
+  "agent": [
+   "draft policy memos",
+   "summarize public records",
+   "parse rfp pdfs",
+   "build comparison tables"
+  ],
+  "pay": [
+   "fedramp authorization",
+   "security clearances",
+   "agency data feeds",
+   "contract liability"
+  ]
+ },
+ "recruiting": {
+  "agent": [
+   "write job descriptions",
+   "screen resumes locally",
+   "draft outreach messages",
+   "score candidate fit"
+  ],
+  "pay": [
+   "ats write-back",
+   "candidate contact data",
+   "eeoc bias audits",
+   "calendar sync"
+  ]
+ },
+ "tutoring": {
+  "agent": [
+   "write lesson plans",
+   "generate quiz questions",
+   "grade short answers",
+   "build practice sets"
+  ],
+  "pay": [
+   "curriculum alignment",
+   "lms and sis sync",
+   "student progress data",
+   "ferpa and coppa"
+  ]
+ },
+ "company-knowledge": {
+  "agent": [
+   "grep local docs",
+   "summarize wiki pages",
+   "answer from repos",
+   "write docs from code"
+  ],
+  "pay": [
+   "saas connector sync",
+   "permission-aware search",
+   "sso and access control",
+   "hosted index uptime"
+  ]
+ },
+ "test-writing": {
+  "agent": [
+   "write unit tests",
+   "run pytest or jest",
+   "read stack traces",
+   "fix failing tests"
+  ],
+  "pay": [
+   "device and browser grid",
+   "visual regression",
+   "flake detection",
+   "ci parallel runners"
+  ]
+ },
+ "lead-research": {
+  "agent": [
+   "scrape company sites",
+   "enrich from web search",
+   "score leads in sheets",
+   "dedupe lead lists"
+  ],
+  "pay": [
+   "verified contact data",
+   "crm write-back",
+   "intent signals data",
+   "email finding api"
+  ]
+ },
+ "seo-geo": {
+  "agent": [
+   "audit page html",
+   "write meta descriptions",
+   "check schema markup",
+   "draft content briefs"
+  ],
+  "pay": [
+   "search console sync",
+   "ai answer tracking",
+   "keyword volume data",
+   "live serp data"
+  ]
+ },
+ "market-research": {
+  "agent": [
+   "search the web",
+   "summarize reports",
+   "build market sizing",
+   "draft survey questions"
+  ],
+  "pay": [
+   "real respondent panel",
+   "paid report licenses",
+   "social listening data",
+   "survey fielding"
+  ]
+ },
+ "health-coaching": {
+  "agent": [
+   "build meal plans",
+   "track workouts in sheets",
+   "draft habit plans",
+   "summarize journal notes"
+  ],
+  "pay": [
+   "wearable data sync",
+   "licensed clinicians",
+   "crisis escalation",
+   "clinical validation"
+  ]
+ },
+ "writing-docs": {
+  "agent": [
+   "draft long-form text",
+   "edit for clarity",
+   "outline reports",
+   "check citations"
+  ],
+  "pay": [
+   "google docs sync",
+   "brand voice training",
+   "plagiarism detection",
+   "publishing integrations"
+  ]
+ },
+ "incident-debugging": {
+  "agent": [
+   "grep logs locally",
+   "read stack traces",
+   "bisect recent commits",
+   "draft postmortems"
+  ],
+  "pay": [
+   "live prod telemetry",
+   "pagerduty integration",
+   "cross-service tracing",
+   "long log retention"
+  ]
+ },
+ "support-agent": {
+  "agent": [
+   "draft reply macros",
+   "summarize ticket threads",
+   "search help docs",
+   "tag and route tickets"
+  ],
+  "pay": [
+   "helpdesk write-back",
+   "live order data",
+   "human handoff queues",
+   "csat and sla tracking"
+  ]
+ },
+ "social-content": {
+  "agent": [
+   "draft post copy",
+   "repurpose blog posts",
+   "write hook variants",
+   "plan content calendars"
+  ],
+  "pay": [
+   "platform publishing",
+   "live platform analytics",
+   "brand asset library",
+   "creator network"
+  ]
+ },
+ "energy-utilities": {
+  "agent": [
+   "parse grid datasets",
+   "model load forecasts",
+   "summarize permits",
+   "draft grid forms"
+  ],
+  "pay": [
+   "scada and meter feeds",
+   "utility data access",
+   "field crew hardware",
+   "nerc cip compliance"
+  ]
+ },
+ "image-design": {
+  "agent": [
+   "write svg graphics",
+   "batch resize assets",
+   "draft layout copy",
+   "script image edits"
+  ],
+  "pay": [
+   "frontier image models",
+   "brand style models",
+   "figma and adobe sync",
+   "stock and font licenses"
+  ]
+ },
+ "ad-creative": {
+  "agent": [
+   "write ad copy variants",
+   "draft ad briefs",
+   "resize ad sizes",
+   "analyze ctr in sheets"
+  ],
+  "pay": [
+   "meta and google ads",
+   "live spend control",
+   "ad policy approvals",
+   "brand safety review"
+  ]
+ },
+ "doc-extraction": {
+  "agent": [
+   "write parsing scripts",
+   "extract with pdfplumber",
+   "validate json schemas",
+   "diff against samples"
+  ],
+  "pay": [
+   "ocr on scanned pages",
+   "handwriting recognition",
+   "human review queues",
+   "accuracy sla guarantees"
+  ]
+ },
+ "research-assistant": {
+  "agent": [
+   "search arxiv and pubmed",
+   "summarize papers",
+   "extract citations",
+   "draft literature reviews"
+  ],
+  "pay": [
+   "paywalled journal access",
+   "full-text licenses",
+   "citation graph data",
+   "retraction monitoring"
+  ]
+ },
+ "email-assistant": {
+  "agent": [
+   "triage inbox via api",
+   "draft reply emails",
+   "summarize threads",
+   "find calendar conflicts"
+  ],
+  "pay": [
+   "gmail and outlook sync",
+   "mobile app inbox",
+   "shared team inboxes",
+   "soc 2 and sso"
+  ]
+ },
+ "meeting-notes": {
+  "agent": [
+   "transcribe with whisper",
+   "summarize transcripts",
+   "extract action items",
+   "draft follow-up emails"
+  ],
+  "pay": [
+   "live meeting bots",
+   "calendar auto-join",
+   "crm note sync",
+   "speaker diarization"
+  ]
+ },
+ "codebase-understanding": {
+  "agent": [
+   "read the source",
+   "grep symbol usages",
+   "map import graphs",
+   "draft architecture docs"
+  ],
+  "pay": [
+   "hosted code graph",
+   "org-wide context",
+   "drift alerts",
+   "ticket and pr links"
+  ]
+ },
+ "code-review": {
+  "agent": [
+   "review diffs locally",
+   "run tests on prs",
+   "check for bugs",
+   "suggest inline fixes"
+  ],
+  "pay": [
+   "github and gitlab apps",
+   "full repo graph context",
+   "org-wide review policy",
+   "review audit history"
+  ]
+ },
+ "spreadsheet-modeling": {
+  "agent": [
+   "write excel formulas",
+   "write openpyxl scripts",
+   "audit formula errors",
+   "run scenario sweeps"
+  ],
+  "pay": [
+   "native excel add-in",
+   "bloomberg and capiq",
+   "deal data rooms",
+   "large-file recalc"
+  ]
+ },
+ "language-practice": {
+  "agent": [
+   "write lesson drills",
+   "generate dialogues",
+   "grade written answers",
+   "build vocab decks"
+  ],
+  "pay": [
+   "real-time speech scoring",
+   "live voice conversation",
+   "pronunciation feedback",
+   "native speaker audio"
+  ]
+ },
+ "grants-rfps": {
+  "agent": [
+   "summarize rfp terms",
+   "draft proposal sections",
+   "build compliance matrix",
+   "check eligibility rules"
+  ],
+  "pay": [
+   "sam.gov feed access",
+   "grants.gov live data",
+   "past award database",
+   "portal submission"
+  ]
+ },
+ "job-search": {
+  "agent": [
+   "tailor resume bullets",
+   "write cover letters",
+   "scan job boards",
+   "track applications"
+  ],
+  "pay": [
+   "live ats job feeds",
+   "auto-apply to portals",
+   "recruiter network access",
+   "application status sync"
+  ]
+ },
+ "presentations": {
+  "agent": [
+   "write slide outlines",
+   "build pptx files",
+   "draft speaker notes",
+   "generate charts from csv"
+  ],
+  "pay": [
+   "brand template library",
+   "live data embeds",
+   "real-time co-editing",
+   "stock photo licenses"
+  ]
+ },
+ "contract-review": {
+  "agent": [
+   "flag risky clauses",
+   "compare against playbook",
+   "draft redline comments",
+   "summarize key terms"
+  ],
+  "pay": [
+   "clm and crm sync",
+   "docusign and adobe sign",
+   "clause benchmark data",
+   "legal liability cover"
+  ]
+ }
+}
