@@ -53,14 +53,14 @@ code, .cmd { font-family: var(--mono); font-size: 0.88em; }
 .bar nav a { text-decoration: none; color: var(--ink-soft); }
 
 /* hero */
-.hero { padding-block: clamp(2.5rem, 8vh, 5.5rem) 1rem; }
+.hero { padding-block: clamp(2rem, 6vh, 4.5rem) 0; }
 .hero h1 { font-size: clamp(2.75rem, 8.2vw, 6rem); font-weight: 760; letter-spacing: -0.035em; max-width: 16ch; }
 .hero .hook { margin-top: clamp(1.25rem, 3vw, 2rem); font-size: clamp(1.35rem, 2.9vw, 2.1rem); line-height: 1.2; font-weight: 450; max-width: 30ch; letter-spacing: -0.01em; }
 .hero .hook b { color: var(--yes); font-weight: 700; }
 .hero .lede { margin-top: 1.25rem; color: var(--ink-soft); max-width: 58ch; }
 
 /* unit chart */
-.chart { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); position: relative; }
+.chart { margin-top: 2rem; display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); position: relative; }
 .row { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: center; }
 .row .lab { display: grid; gap: 0.15rem; }
 .row .pct { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 760; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
@@ -76,22 +76,20 @@ code, .cmd { font-family: var(--mono); font-size: 0.88em; }
 @media (hover: none) { .fine-ptr { display: none; } .coarse-ptr { display: inline; } }
 
 /* lookup */
-.lookup { background: var(--ink); color: var(--bg-deep); margin-top: clamp(4rem, 10vw, 7rem); padding-block: clamp(3rem, 7vw, 5rem); }
+.lookup { background: var(--ink); color: var(--bg-deep); padding-block: clamp(2.5rem, 6vw, 4rem); }
 .lookup h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 760; letter-spacing: -0.03em; }
 .lookup .sub { margin-top: 0.75rem; color: oklch(0.38 0.08 266); }
 .search { position: relative; margin-top: 2rem; max-width: 44rem; }
 .search input { width: 100%; font: inherit; font-size: clamp(1.15rem, 2.4vw, 1.5rem); padding: 1rem 1.15rem; border: 2px solid var(--bg); background: #fff; color: var(--bg-deep); border-radius: 0; }
 .search input::placeholder { color: oklch(0.5 0.06 266); }
 .search input:focus { outline: none; box-shadow: 0 0 0 4px oklch(0.91 0.19 124 / 0.9); }
-.opts { position: absolute; z-index: var(--z-popover); left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid var(--bg); border-top: 0; max-height: 22rem; overflow: auto; }
+.opts { color: var(--bg-deep); position: absolute; z-index: var(--z-popover); left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid var(--bg); border-top: 0; max-height: 22rem; overflow: auto; }
 .opts[hidden] { display: none; }
 .opts li { padding: 0.65rem 1.15rem; cursor: pointer; display: grid; gap: 0.05rem; }
 .opts li small { color: oklch(0.45 0.06 266); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .opts li[aria-selected="true"] { background: oklch(0.93 0.04 266); }
-.tryline { margin-top: 0.9rem; font-size: 0.95rem; color: oklch(0.4 0.07 266); }
-.tryline button { font: inherit; background: none; border: 0; padding: 0; color: var(--bg); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .result { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
-.result[hidden] { display: none; }
+.lookup[hidden] { display: none; }
 .result .who h3 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 740; letter-spacing: -0.02em; }
 .result .meta { margin-top: 0.3rem; font-size: 0.9rem; color: oklch(0.42 0.06 266); }
 .result .one { margin-top: 0.9rem; font-size: 1.2rem; line-height: 1.4; }
@@ -102,6 +100,34 @@ code, .cmd { font-family: var(--mono); font-size: 0.88em; }
 .verdict .skill { border-top: 1px solid var(--line); padding-top: 0.9rem; }
 .verdict .skill .cmd { display: inline-block; color: var(--yes); font-size: 1.05rem; font-weight: 600; }
 .verdict .fine { font-size: 0.8rem; color: var(--ink-dim); }
+
+
+
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.hero-grid .chart { margin: clamp(1.25rem, 3vw, 2rem) 0 0; }
+.hero-grid .row { grid-template-columns: 1fr; gap: 0.55rem; }
+.hero-grid .row .lab { grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* ask (lookup in the hero) */
+.ask { margin-top: clamp(2rem, 4vw, 2.75rem); max-width: 46rem; }
+.ask-h { display: block; font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 680; margin-bottom: 0.75rem; }
+.ask .search { margin-top: 0; }
+.ask .search input { border-color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.chips button { font: inherit; font-size: 0.92rem; color: var(--ink); background: transparent; border: 1px solid var(--line); padding: 0.45rem 0.85rem; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.chips button:hover { border-color: var(--yes); color: var(--yes); }
+.chips #rand { border-style: dashed; }
+.ask .note { margin-top: 0.9rem; font-size: 0.85rem; color: var(--ink-dim); }
+.cta { margin-top: clamp(1.75rem, 3vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.btn { display: inline-block; background: var(--yes); color: var(--bg-deep); font-weight: 700; text-decoration: none; padding: 0.75rem 1.2rem; }
+.btn:hover { color: var(--bg-deep); background: oklch(0.95 0.17 124); }
+.micro { font-size: 0.88rem; color: var(--ink-soft); }
+.lookup { margin-top: clamp(3rem, 7vw, 4.5rem); }
+.lookup .result { margin-top: 0; }
+.share { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.share a, .share button { font: 600 0.9rem var(--sans); background: var(--ink); color: var(--bg-deep); border: 0; padding: 0.5rem 0.85rem; cursor: pointer; text-decoration: none; }
+.share a:hover, .share button:hover { background: var(--yes); color: var(--bg-deep); }
 
 /* skills ledger */
 .section { padding-block: clamp(4rem, 10vw, 7rem) 0; }
@@ -123,6 +149,9 @@ code, .cmd { font-family: var(--mono); font-size: 0.88em; }
 .term > div { white-space: nowrap; }
 .term .p { color: var(--ink-dim); user-select: none; }
 .term .c { color: var(--yes); }
+.term .c2 { color: var(--ink); }
+.term .t-h { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-dim); margin-top: 0.6rem; }
+.term .t-h:first-of-type { margin-top: 0; }
 .copy { position: absolute; top: 0.75rem; right: 0.75rem; font: 600 0.8rem var(--sans); background: var(--ink); color: var(--bg-deep); border: 0; padding: 0.4rem 0.7rem; cursor: pointer; }
 .term .after { color: var(--ink-soft); margin-top: 0.6rem; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; }
 
@@ -154,15 +183,40 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
 <div class="wrap">
   <header class="bar">
     <a class="mark" href="./">everything<span>-</span>ai</a>
-    <nav><a href="#lookup">Look one up</a><a class="hide-s" href="#skills">Skills</a><a href="https://github.com/saksham10arora-dotcom/everything-ai">GitHub</a></nav>
+    <nav><a href="#lookup">Look one up</a><a class="hide-s" href="#skills">Skills</a><a id="gh" href="https://github.com/saksham10arora-dotcom/everything-ai">GitHub</a></nav>
   </header>
 
   <section class="hero">
     <h1>YC's 1,617 AI startups, taken apart.</h1>
+    <div class="hero-grid">
+    <div class="hero-l">
     <p class="hook"><b>2 in 3</b> sell a workflow your agent can already run.</p>
-    <p class="lede">Every AI startup YC funded since 2024, sorted by the job it does. The jobs one person can run are shipped here as free skills for Claude Code and Codex. Each dot below is one startup.</p>
+    <p class="lede">I kept seeing AI startups sell what my own agent already does, so I sorted every one YC has funded since 2024 by the job it does. The jobs one person can run are here as free skills for Claude Code and Codex.</p>
 
-    <div class="chart" id="chart" aria-label="1,617 YC AI startups split into three groups">
+    <div class="ask" id="lookup">
+      <label class="ask-h" for="q">Paying for one? Look it up.</label>
+      <div class="search">
+        <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A startup, or a job">
+        <ul class="opts" id="opts" role="listbox" hidden></ul>
+      </div>
+      <div class="chips" aria-label="Try a job">
+        <button type="button" data-jobs="bookkeeping">Bookkeeping</button>
+        <button type="button" data-jobs="legal-research contract-review">Contracts</button>
+        <button type="button" data-jobs="agent-evals">AI evals</button>
+        <button type="button" data-jobs="sales-outreach lead-research">Sales outreach</button>
+        <button type="button" data-jobs="security-review">Security</button>
+        <button type="button" data-jobs="tutoring">Tutoring</button>
+        <button type="button" id="rand">Surprise me</button>
+      </div>
+      <p class="note">Verdicts are about the job a startup sells, not about the company. Each is Claude Haiku's read of the startup's one-liner.</p>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="#install">Install all 10 skills</a>
+      <span class="micro">Free · MIT · no signup, no API key · runs on your own files</span>
+    </div>
+    </div>
+      <figure class="chart" id="chart" aria-label="1,617 YC AI startups split into three groups">
       <div class="row" data-g="y">
         <div class="lab"><span class="pct">8%</span><span class="what">134 one person can rebuild whole, with an AI agent</span></div>
         <canvas data-g="y" role="img" aria-label="134 startups one person can rebuild"></canvas>
@@ -175,22 +229,15 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
         <div class="lab"><span class="pct">33%</span><span class="what">529 that can't be rebuilt this way: chips, robots, biotech, regulated systems</span></div>
         <canvas data-g="n" role="img" aria-label="529 startups that can't be rebuilt this way"></canvas>
       </div>
-      <p class="chart-note"><span class="fine-ptr">Hover a dot to see the startup. Click it to look it up.</span><span class="coarse-ptr">Tap a dot to look that startup up.</span></p>
+      <figcaption class="chart-note">Each dot is one startup. <span class="fine-ptr">Hover a dot to see the startup. Click it to look it up.</span><span class="coarse-ptr">Tap a dot to look that startup up.</span></figcaption>
+      </figure>
     </div>
   </section>
 </div>
 
-<section class="lookup" id="lookup">
+<section class="lookup" id="result-band" hidden>
   <div class="wrap">
-    <h2>Paying for one? Look it up.</h2>
-    <p class="sub">Type any YC AI startup from 2024 on, or the job you need done.</p>
-    <div class="search">
-      <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="A name, or a job like &ldquo;bookkeeping&rdquo;">
-      <ul class="opts" id="opts" role="listbox" hidden></ul>
-    </div>
-    <p class="tryline">Or <button type="button" id="rand">show me a random one</button>.</p>
-
-    <div class="result" id="result" hidden aria-live="polite">
+    <div class="result" id="result" aria-live="polite">
       <div class="who">
         <h3 id="r-name"></h3>
         <p class="meta" id="r-meta"></p>
@@ -200,7 +247,8 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       <div class="verdict" id="r-verdict">
         <p class="v" id="r-v"></p>
         <div class="skill" id="r-skill"></div>
-        <p class="fine">The verdict is Claude Haiku's judgement from the startup's one-line description, not a test of the product. Every label is in the repo's <code>data/</code> to check.</p>
+        <div class="share"><a id="share-x" target="_blank" rel="noopener">Share on X</a><button type="button" id="share-copy">Copy link</button></div>
+        <p class="fine">Claude Haiku's judgement from the one-line description, not a test of the product. Every label is in the repo's <code>data/</code> to check.</p>
       </div>
     </div>
   </div>
@@ -226,14 +274,17 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
 
   <section class="section install" id="install">
     <div>
-      <h2>Two lines. Every skill.</h2>
-      <p class="sub">Links all ten into Claude Code (<code>~/.claude/skills</code>) and Codex (<code>~/.agents/skills</code>). A skill you already have with the same name is left alone. <code>--remove</code> takes them out again.</p>
+      <h2>One line. All ten skills.</h2>
+      <p class="sub">In Claude Code, install it as a plugin. In Codex, the script links the same skills into <code>~/.agents/skills</code> (and <code>~/.claude/skills</code>), and leaves alone any skill you already have with the same name. <code>--remove</code> takes them out again.</p>
     </div>
     <div class="term">
       <button class="copy" type="button" id="copy">Copy</button>
-      <div><span class="p">$ </span><span class="c" id="cmd1">git clone https://github.com/saksham10arora-dotcom/everything-ai ~/everything-ai</span></div>
-      <div><span class="p">$ </span><span class="c" id="cmd2">python3 ~/everything-ai/scripts/install.py</span></div>
-      <p class="after">Then, in any project: <code>/bookkeeper statement.csv</code>, <code>/contract-review offer.pdf</code>, <code>/evals my prompt in app.py</code>.</p>
+      <div class="t-h">Claude Code</div>
+      <div><span class="p">$ </span><span class="c" id="cmd1">claude plugin install everything-ai --marketplace saksham10arora-dotcom/everything-ai</span></div>
+      <div class="t-h">Codex, or without plugins</div>
+      <div><span class="p">$ </span><span class="c2">git clone https://github.com/saksham10arora-dotcom/everything-ai ~/everything-ai</span></div>
+      <div><span class="p">$ </span><span class="c2">python3 ~/everything-ai/scripts/install.py</span></div>
+      <p class="after">Then, in any project: <code>/bookkeeper statement.csv</code>, <code>/contract-review offer.pdf</code>, <code>/evals my prompt in app.py</code>. As a plugin they also answer to <code>/everything-ai:bookkeeper</code> and so on.</p>
     </div>
   </section>
 
@@ -337,7 +388,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
         tip.classList.add("on");
       });
       cv.addEventListener("mouseleave", () => tip.classList.remove("on"));
-      cv.addEventListener("click", e => { const id = hit(c, e); if (id >= 0) { show(id); document.getElementById("lookup").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } });
+      cv.addEventListener("click", e => { const id = hit(c, e); if (id >= 0) show(id, true); });
     });
     if (reduce) { charts.forEach(c => draw(c, 1)); return; }
     const t0 = performance.now(), dur = 1700;
@@ -373,7 +424,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       const n = document.createElement("span"); n.textContent = rows[id][0];
       const s = document.createElement("small"); s.textContent = rows[id][3];
       li.append(n, s);
-      li.addEventListener("mousedown", e => { e.preventDefault(); show(id); close(); });
+      li.addEventListener("mousedown", e => { e.preventDefault(); show(id, true); close(); });
       opts.append(li);
     });
     const open = matches.length > 0;
@@ -385,13 +436,26 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
   q.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" && matches.length) { active = (active + 1) % matches.length; render(); e.preventDefault(); }
     else if (e.key === "ArrowUp" && matches.length) { active = (active - 1 + matches.length) % matches.length; render(); e.preventDefault(); }
-    else if (e.key === "Enter" && active >= 0) { show(matches[active]); close(); e.preventDefault(); }
+    else if (e.key === "Enter" && active >= 0) { show(matches[active], true); close(); e.preventDefault(); }
     else if (e.key === "Escape") close();
   });
   q.addEventListener("blur", () => setTimeout(close, 100));
-  document.getElementById("rand").addEventListener("click", () => show(Math.floor(Math.random() * rows.length)));
+  document.getElementById("rand").addEventListener("click", () => show(Math.floor(Math.random() * rows.length), true));
+  document.querySelectorAll(".chips button[data-jobs]").forEach(b => b.addEventListener("click", () => {
+    const jobs = b.dataset.jobs.split(" ");
+    q.value = b.textContent; q.focus();
+    matches = rows.map((r, i) => jobs.includes(r[4]) ? i : -1).filter(i => i >= 0);
+    active = matches.length ? 0 : -1; render();
+  }));
+  document.getElementById("share-copy").addEventListener("click", async e => {
+    try { await navigator.clipboard.writeText(e.target.dataset.link); e.target.textContent = "Copied"; } catch { e.target.textContent = e.target.dataset.link; }
+    setTimeout(() => e.target.textContent = "Copy link", 1600);
+  });
+  fetch("https://api.github.com/repos/saksham10arora-dotcom/everything-ai").then(r => r.ok ? r.json() : null).then(d => {
+    if (d && d.stargazers_count >= 10) document.getElementById("gh").textContent = "GitHub \u2605 " + d.stargazers_count.toLocaleString("en-US");
+  }).catch(() => {});
 
-  function show(id) {
+  function show(id, scroll) {
     const r = rows[id];
     selected = id; charts.forEach(c => draw(c, 1));
     q.value = r[0];
@@ -410,7 +474,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       p.append(a);
       const n = D.counts.per_skill[skill];
       const p2 = document.createElement("p"); p2.className = "fine"; p2.style.marginTop = ".35rem";
-      p2.textContent = n + " YC startups sell this job. " + (r[5] === "n" ? "This one adds more than the skill can do, but the skill covers the core workflow." : "Install it with the two lines below.");
+      p2.textContent = n + " YC startups sell this job. " + (r[5] === "n" ? "This one adds more than the skill can do, but the skill covers the core workflow." : "Install all ten with one line, below.");
       sk.append(p, p2);
     } else if (D.native.includes(r[4])) {
       sk.textContent = "Claude Code and Codex already do this job out of the box.";
@@ -420,13 +484,18 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
       p.append(a, document.createTextNode("."));
       sk.append(p);
     }
-    document.getElementById("result").hidden = false;
+    const link = "https://saksham.digital/everything-ai/s/" + r[1] + "/";
+    document.getElementById("share-x").href = "https://x.com/intent/post?text=" + encodeURIComponent("Looked up " + r[0] + " on everything-ai: \u201c" + VERDICT[r[5]] + "\u201d") + "&url=" + encodeURIComponent(link);
+    document.getElementById("share-copy").dataset.link = link;
+    const band = document.getElementById("result-band");
+    band.hidden = false;
     history.replaceState(null, "", "#" + r[1]);
+    if (scroll) band.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 
   // ---------- copy ----------
   document.getElementById("copy").addEventListener("click", async e => {
-    const t = document.getElementById("cmd1").textContent + "\n" + document.getElementById("cmd2").textContent + "\n";
+    const t = document.getElementById("cmd1").textContent + "\n";
     try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select and copy"; }
     setTimeout(() => e.target.textContent = "Copy", 1600);
   });
@@ -438,7 +507,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
     for (const g in groups) groups[g].sort((a, b) => (D.skills[rows[b][4]] ? 1 : 0) - (D.skills[rows[a][4]] ? 1 : 0) || a - b);
     initCharts();
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h) { const id = rows.findIndex(r => r[1] === h); if (id >= 0) show(id); }
+    if (h) { const id = rows.findIndex(r => r[1] === h); if (id >= 0) show(id, true); }
   });
 })();
 </script>

@@ -1,5 +1,5 @@
 """Build docs/data.json, the compact dataset the website reads, from data/."""
-import collections, json, os
+import collections, html, json, os, shutil
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "data")
@@ -43,10 +43,47 @@ def build():
     }
 
 
+VERDICT = {
+    "y": "One person can rebuild this with an AI agent.",
+    "p": "Your agent can run the core workflow. The product adds integrations, data and support.",
+    "n": "Can't be rebuilt this way. The value is usually in hardware, data, licences or contracts.",
+}
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://saksham.digital/everything-ai/og.png">
+<meta property="og:url" content="https://saksham.digital/everything-ai/s/{slug}/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saksham.digital/everything-ai/og.png">
+<link rel="canonical" href="https://saksham.digital/everything-ai/#{slug}">
+<meta http-equiv="refresh" content="0; url=../../#{slug}">
+</head><body><script>location.replace("../../#{slug}")</script>
+<a href="../../#{slug}">{name} on everything-ai</a></body></html>
+"""
+
+
+def share_pages(rows, out_dir):
+    """One tiny page per startup, so a shared link previews with its name and verdict."""
+    if os.path.isdir(out_dir):
+        shutil.rmtree(out_dir)
+    for name, slug, _, _, _, v in rows:
+        os.makedirs(os.path.join(out_dir, slug))
+        e = html.escape
+        page = PAGE.format(title=e(f"{name}: can your agent already run its core workflow?"),
+                           desc=e(VERDICT[v] + " YC's 1,617 AI startups, taken apart."),
+                           slug=slug, name=e(name))
+        with open(os.path.join(out_dir, slug, "index.html"), "w") as f:
+            f.write(page)
+
+
 if __name__ == "__main__":
     out = build()
     path = os.path.join(ROOT, "docs", "data.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    share_pages(out["rows"], os.path.join(ROOT, "docs", "s"))
     print(path, out["counts"])

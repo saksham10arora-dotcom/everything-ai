@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "everything-ai",
+  "owner": { "name": "Saksham Arora", "url": "https://github.com/saksham10arora-dotcom" },
+  "metadata": { "description": "YC's 1,617 AI startups, taken apart. The jobs one person can run, as free skills." },
+  "plugins": [
+    {
+      "name": "everything-ai",
+      "source": "./",
+      "description": "The core jobs of 377 YC AI startups as 10 free skills: evals, due diligence, outbound, security audit, bookkeeping, contract review, data analysis, regulation tracking, tutoring and document extraction.",
+      "author": { "name": "Saksham Arora", "url": "https://github.com/saksham10arora-dotcom" },
+      "homepage": "https://saksham.digital/everything-ai/",
+      "category": "productivity",
+      "keywords": ["skills", "yc", "startups"]
+    }
+  ]
+}

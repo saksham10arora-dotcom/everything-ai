@@ -1,8 +1,22 @@
+<p align="center"><a href="https://saksham.digital/everything-ai/"><img src="docs/demo.gif" width="860" alt="The everything-ai site: 1,617 dots, one per YC AI startup, split 8%, 59% and 33%. Clicking Bookkeeping lists the startups selling that job; picking one shows its verdict and the free /bookkeeper skill."></a></p>
+
 # everything-ai
 
 **YC's 1,617 AI startups, taken apart. 2 in 3 sell a workflow your agent can already run.**
 
-Every AI startup YC funded since 2024, sorted by the job it does. The jobs one person can run are shipped here as free skills for Claude Code and Codex. Look any of them up at **[saksham.digital/everything-ai](https://saksham.digital/everything-ai/)**.
+Every AI startup YC funded since 2024, sorted by the job it does. The 10 biggest jobs one person can run are here as free skills for Claude Code and Codex, covering the core job of 377 of those startups. Free, MIT, no signup, no API key. They run on your own files.
+
+<p align="center"><a href="https://saksham.digital/everything-ai/"><b>Look up any startup at saksham.digital/everything-ai</b></a></p>
+
+```bash
+claude plugin install everything-ai --marketplace saksham10arora-dotcom/everything-ai
+```
+
+| You want to | Go to |
+|---|---|
+| Check a startup you pay for, or are about to | [The website](https://saksham.digital/everything-ai/): type its name or the job |
+| The 10 skills | [Install](#install), one line above for Claude Code |
+| The data and how it was made | [`data/`](data/) and [How this was made](#how-this-was-made) |
 
 ```
 1,617 AI startups in YC batches since 2024
@@ -34,14 +48,22 @@ The bank statement, invoices and contract used in testing are synthetic, built w
 
 ## Install
 
+**Claude Code**, as a plugin:
+
+```bash
+claude plugin install everything-ai --marketplace saksham10arora-dotcom/everything-ai
+```
+
+**Codex**, or Claude Code without plugins:
+
 ```bash
 git clone https://github.com/saksham10arora-dotcom/everything-ai ~/everything-ai
 python3 ~/everything-ai/scripts/install.py
 ```
 
-This links every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex). If you already have a skill with the same name, it's skipped and left alone. `python3 scripts/install.py --remove` takes the links out again.
+The script links every skill into `~/.agents/skills` (Codex) and `~/.claude/skills` (Claude Code). If you already have a skill with the same name, it's skipped and left alone. `python3 ~/everything-ai/scripts/install.py --remove` takes the links out again.
 
-Then in any project, say what you need: `/bookkeeper statement.csv`, `/contract-review offer.pdf`, `/evals my prompt in app.py`.
+Then in any project, say what you need: `/bookkeeper statement.csv`, `/contract-review offer.pdf`, `/evals my prompt in app.py`. Installed as a plugin, the skills also answer to `/everything-ai:bookkeeper` and so on.
 
 ## You already have these
 
