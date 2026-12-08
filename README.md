@@ -1,4 +1,4 @@
-<p align="center"><a href="https://saksham.digital/everything-ai/"><img src="docs/demo.gif" width="860" alt="The everything-ai site: 1,617 dots, one per YC AI startup, split 8%, 59% and 33%. Clicking Bookkeeping lists the startups selling that job; picking one shows its verdict and the free /bookkeeper skill."></a></p>
+<p align="center"><a href="https://yc-taken-apart.vercel.app/"><img src="docs/demo.gif" width="860" alt="The everything-ai site: 1,617 dots, one per YC AI startup, split 8%, 59% and 33%. Clicking Bookkeeping lists the startups selling that job; picking one shows its verdict and the free /bookkeeper skill."></a></p>
 
 # everything-ai
 
@@ -6,7 +6,7 @@
 
 Every AI startup YC funded since 2024, sorted by the job it does. The 10 biggest jobs one person can run are here as free skills for Claude Code and Codex, covering the core job of 377 of those startups. Free, MIT, no signup, no API key. They run on your own files.
 
-<p align="center"><a href="https://saksham.digital/everything-ai/"><b>Look up any startup at saksham.digital/everything-ai</b></a></p>
+<p align="center"><a href="https://yc-taken-apart.vercel.app/"><b>Look up any startup at yc-taken-apart.vercel.app</b></a></p>
 
 ```bash
 claude plugin install everything-ai --marketplace saksham10arora-dotcom/everything-ai
@@ -14,7 +14,7 @@ claude plugin install everything-ai --marketplace saksham10arora-dotcom/everythi
 
 | You want to | Go to |
 |---|---|
-| Check a startup you pay for, or are about to | [The website](https://saksham.digital/everything-ai/): type its name or the job |
+| Check a startup you pay for, or are about to | [The website](https://yc-taken-apart.vercel.app/): type its name or the job |
 | The 10 skills | [Install](#install), one line above for Claude Code |
 | The data and how it was made | [`data/`](data/) and [How this was made](#how-this-was-made) |
 

@@ -1,3 +1,4 @@
-.remember/
-__pycache__/
 .DS_Store
+.remember/
+.vercel
+__pycache__/
