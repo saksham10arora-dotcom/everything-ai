@@ -5,7 +5,7 @@ description: Use when the user says "/evals", "eval my prompt", "test my agent",
 
 # /evals: test an AI prompt or agent like a team would
 
-The job 69 YC startups (2024-2026) sell: test, grade and monitor AI agents and LLM apps.
+The job 69 YC startups (2024-2027) sell: test, grade and monitor AI agents and LLM apps.
 
 ## 1. Find what is being tested
 Ask for (or find in the repo) the prompt, agent or script under test and how to run it on one input. If it cannot be run from here, ask the user to paste 10+ real input/output pairs instead and skip to step 4.

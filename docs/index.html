@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>everything-ai: YC's 1,617 AI startups, taken apart</title>
+<title>everything-ai: YC's 1,622 AI startups, taken apart</title>
 <meta name="description" content="2 in 3 of YC's AI startups sell a workflow your agent can already run. Take any of them apart, and get the free Claude Code and Codex skills that do the job.">
-<meta property="og:title" content="YC's 1,617 AI startups, taken apart">
+<meta property="og:title" content="YC's 1,622 AI startups, taken apart">
 <meta property="og:description" content="2 in 3 sell a workflow your agent can already run. Take one apart, get the free skill.">
 <meta property="og:image" content="https://yc-fyi.vercel.app/og.png">
 <meta property="og:url" content="https://yc-fyi.vercel.app/">
@@ -171,6 +171,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 .tip { position: fixed; z-index: var(--z-tooltip); pointer-events: none; background: var(--ink); color: #fff; padding: 0.55rem 0.75rem; max-width: 19rem; font-size: 0.85rem; line-height: 1.35; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
 .tip.on { opacity: 1; transform: none; }
 .tip b { display: block; font-size: 0.95rem; }
+.fresh { font-size: 1rem; max-width: none; }
+.fresh b { font-weight: 680; }
+.fresh button { font: inherit; color: inherit; background: none; border: 0; padding: 0.15rem 0; margin-right: 0.9rem; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.fresh button:hover { color: var(--yes); }
 .chart-note { color: var(--ink-dim); font-size: 0.85rem; }
 .coarse-ptr { display: none; }
 @media (hover: none) { .fine-ptr { display: none; } .coarse-ptr { display: inline; } }
@@ -274,7 +278,7 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
   <section class="hero">
     <div>
       <p class="crew"><span class="pals" aria-hidden="true"><svg><use href="#m-claude"/></svg><svg><use href="#m-codex"/></svg><svg><use href="#m-bot"/></svg></span>Claude Code, Codex, or your own agent</p>
-      <h1>YC's 1,617 AI startups, taken apart.</h1>
+      <h1>YC's 1,622 AI startups, taken apart.</h1>
       <p class="hook"><b>2 in 3</b> sell a workflow your agent can already run.</p>
       <p class="lede">I kept seeing AI startups sell what my own agent already does, so I took apart every one YC has funded since 2024: the part your agent can do, and the part you actually pay for. The jobs one person can run are here as free skills for Claude Code and Codex.</p>
 
@@ -322,36 +326,37 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
 
 <div class="wrap">
   <section class="section" id="all">
-    <h2>All 1,617, one dot each.</h2>
-    <div class="chart" id="chart" aria-label="1,617 YC AI startups split into three groups">
+    <h2>All 1,622, one dot each.</h2>
+    <div class="chart" id="chart" aria-label="1,622 YC AI startups split into three groups">
       <div class="crow" data-g="y">
-        <div class="clab"><span class="pct">8%</span><span class="what">134 one person can rebuild whole, with an AI agent</span></div>
-        <canvas data-g="y" role="img" aria-label="134 startups one person can rebuild"></canvas>
+        <div class="clab"><span class="pct">8%</span><span class="what">136 one person can rebuild whole, with an AI agent</span></div>
+        <canvas data-g="y" role="img" aria-label="136 startups one person can rebuild"></canvas>
       </div>
       <div class="crow" data-g="p">
-        <div class="clab"><span class="pct">59%</span><span class="what">954 where your agent runs the core workflow; you'd pay for integrations, data and support</span></div>
-        <canvas data-g="p" role="img" aria-label="954 startups whose core workflow one person can run"></canvas>
+        <div class="clab"><span class="pct">59%</span><span class="what">957 where your agent runs the core workflow; you'd pay for integrations, data and support</span></div>
+        <canvas data-g="p" role="img" aria-label="957 startups whose core workflow one person can run"></canvas>
       </div>
       <div class="crow" data-g="n">
         <div class="clab"><span class="pct">33%</span><span class="what">529 that can't be rebuilt this way: chips, robots, biotech, regulated systems</span></div>
         <canvas data-g="n" role="img" aria-label="529 startups that can't be rebuilt this way"></canvas>
       </div>
       <p class="chart-note"><span class="fine-ptr">Hover a dot to see the startup. Click it to take it apart.</span><span class="coarse-ptr">Tap a dot to take that startup apart.</span></p>
+      <p class="fresh" id="fresh" hidden></p>
     </div>
   </section>
 
   <section class="section" id="skills">
-    <h2>10 jobs, 377 startups, one free skill each.</h2>
+    <h2>10 jobs, 380 startups, one free skill each.</h2>
     <p class="sub">Each skill does the core job a group of startups sells, on your own files, inside your own Claude Code or Codex. Each was run on a real input before shipping, and that run is in the repo.</p>
     <div class="ledger" id="ledger">
       <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/evals"><span class="n">69<small>startups</small></span><span><span class="cmd">/evals</span><span class="job">Test and grade an AI prompt or agent</span></span><span class="proof"><span>Tested on this repo's own labelling prompt.</span> Scored it 13/20 and found 3 real bugs, since fixed.</span></a>
-      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/due-diligence"><span class="n">54<small>startups</small></span><span><span class="cmd">/due-diligence</span><span class="job">A sourced memo on a company or market</span></span><span class="proof"><span>Tested on the agent-evals market.</span> A memo with 6 acquisitions and the funding rounds, every number linked.</span></a>
-      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/outbound"><span class="n">48<small>startups</small></span><span><span class="cmd">/outbound</span><span class="job">Research prospects, draft outreach. Never sends.</span></span><span class="proof"><span>Tested on two real YC dev-tool startups.</span> 2 drafts with sourced hooks; 3 other candidates rejected, with reasons.</span></a>
-      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/security-audit"><span class="n">44<small>startups</small></span><span><span class="cmd">/security-audit</span><span class="job">Secrets, vulnerable code, CI and agent risks</span></span><span class="proof"><span>Tested on a public open-source repo.</span> Found 5 high, 3 medium, 6 low, each with a file and line. All highs are now fixed.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/due-diligence"><span class="n">55<small>startups</small></span><span><span class="cmd">/due-diligence</span><span class="job">A sourced memo on a company or market</span></span><span class="proof"><span>Tested on the agent-evals market.</span> A memo with 6 acquisitions and the funding rounds, every number linked.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/outbound"><span class="n">50<small>startups</small></span><span><span class="cmd">/outbound</span><span class="job">Research prospects, draft outreach. Never sends.</span></span><span class="proof"><span>Tested on two real YC dev-tool startups.</span> 2 drafts with sourced hooks; 3 other candidates rejected, with reasons.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/security-audit"><span class="n">45<small>startups</small></span><span><span class="cmd">/security-audit</span><span class="job">Secrets, vulnerable code, CI and agent risks</span></span><span class="proof"><span>Tested on a public open-source repo.</span> Found 5 high, 3 medium, 6 low, each with a file and line. All highs are now fixed.</span></a>
       <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/bookkeeper"><span class="n">43<small>startups</small></span><span><span class="cmd">/bookkeeper</span><span class="job">Categorize a statement, reconcile, monthly summary</span></span><span class="proof"><span>Tested on a statement with a planted duplicate.</span> Caught the duplicate; the balance check passed.</span></a>
       <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/contract-review"><span class="n">35<small>startups</small></span><span><span class="cmd">/contract-review</span><span class="job">What you're signing, clause by clause</span></span><span class="proof"><span>Tested on a contract with 8 one-sided clauses.</span> Flagged all 8, with a counter-ask for each.</span></a>
       <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/data-analyst"><span class="n">34<small>startups</small></span><span><span class="cmd">/data-analyst</span><span class="job">Answer questions over a CSV or database</span></span><span class="proof"><span>Tested on this repo's own data.</span> An answer, a chart, a significance test, and the caveats.</span></a>
-      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/reg-watch"><span class="n">21<small>startups</small></span><span><span class="cmd">/reg-watch</span><span class="job">Which rules apply, what changed, what to do</span></span><span class="proof"><span>Tested on a student's resume app in India.</span> The DPDP Act mapped section by section, with dates.</span></a>
+      <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/reg-watch"><span class="n">20<small>startups</small></span><span><span class="cmd">/reg-watch</span><span class="job">Which rules apply, what changed, what to do</span></span><span class="proof"><span>Tested on a student's resume app in India.</span> The DPDP Act mapped section by section, with dates.</span></a>
       <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/tutor"><span class="n">19<small>startups</small></span><span><span class="cmd">/tutor</span><span class="job">Lessons and quizzes from your own material</span></span><span class="proof"><span>Tested on Bayes' theorem before an exam.</span> Checked what was already known before teaching.</span></a>
       <a class="item" href="https://github.com/saksham10arora-dotcom/everything-ai/tree/main/examples/doc-extract"><span class="n">10<small>startups</small></span><span><span class="cmd">/doc-extract</span><span class="job">A folder of PDFs in, one clean table out</span></span><span class="proof"><span>Tested on 4 invoices, one with a wrong total.</span> Caught the wrong total.</span></a>
     </div>
@@ -386,9 +391,9 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
 
   <section class="section" id="method">
     <h2>How it was made, and what it isn't.</h2>
-    <p class="sub">All 6,413 companies in YC's public directory, via the <a href="https://github.com/yc-oss/api">yc-oss API</a>. The AI startups are the batches from 2024 on whose one-liner or tags mention AI, LLMs or agents. Claude Haiku labelled each one with its job, its customer, and whether one person could run the core workflow, then split each of the 52 jobs into what your agent can do and what the product adds. The labelling prompt was itself tested with <code>/evals</code> first: it scored 13/20, three bugs were fixed, and everything was relabelled.</p>
+    <p class="sub">All 6,424 companies in YC's public directory, via the <a href="https://github.com/yc-oss/api">yc-oss API</a>. The AI startups are the batches from 2024 on whose one-liner or tags mention AI, LLMs or agents. Claude Haiku labelled each one with its job, its customer, and whether one person could run the core workflow, then split each of the 52 jobs into what your agent can do and what the product adds. The labelling prompt was itself tested with <code>/evals</code> first: it scored 13/20, three bugs were fixed, and everything was relabelled.</p>
     <ul class="limits">
-      <li><b>The labels are model judgements, not tests.</b> Nobody rebuilt 1,617 products. "Partly" is a broad middle, and some calls are debatable.</li>
+      <li><b>The labels are model judgements, not tests.</b> Nobody rebuilt 1,622 products. "Partly" is a broad middle, and some calls are debatable.</li>
       <li><b>One run per skill is a demo, not a benchmark.</b></li>
       <li><b>These are personal-use versions.</b> They don't replace a company's integrations, scale, support or accountability.</li>
       <li><b>Not legal, financial or tax advice.</b> The skills that touch those areas say so, and say when to ask a professional.</li>
@@ -659,11 +664,23 @@ footer { margin-top: clamp(4rem, 10vw, 7rem); padding-block: 2rem 3rem; border-t
     if (d && d.stargazers_count >= 10) $("gh").textContent = "GitHub ★ " + d.stargazers_count.toLocaleString("en-US");
   }).catch(() => {});
 
+  // the newest startups on the list
+  function fresh() {
+    const box = $("fresh"), day = new Date(D.updated + "T00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    const b = document.createElement("b"); b.textContent = "Updated " + day + "."; box.append(b, " ");
+    const ids = D.added.map(s => rows.findIndex(r => r[1] === s)).filter(i => i >= 0);
+    if (ids.length) box.append("New on the list: ");
+    ids.slice(0, 8).forEach(i => { const k = document.createElement("button"); k.type = "button"; k.textContent = rows[i][0]; k.onclick = () => show(i, { scroll: true }); box.append(k); });
+    if (ids.length > 8) box.append("and " + (ids.length - 8) + " more");
+    box.hidden = false;
+  }
+
   fetch("data.json").then(r => r.json()).then(d => {
     D = d; rows = d.rows;
     rows.forEach((r, i) => groups[r[5]].push(i));
     for (const g in groups) groups[g].sort((a, b) => (D.skills[rows[b][4]] ? 1 : 0) - (D.skills[rows[a][4]] ? 1 : 0) || a - b);
     initCharts();
+    fresh();
     const h = decodeURIComponent(location.hash.slice(1));
     const id = h ? rows.findIndex(r => r[1] === h) : -1;
     if (id >= 0) show(id); else demoNext();

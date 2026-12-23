@@ -5,7 +5,7 @@ description: Use when the user says "/outbound", "write a cold email", "research
 
 # /outbound: researched, personal outreach drafts (never sent)
 
-The job 48 YC startups (2024-2026) sell: find and research leads, then write personalised outbound messages.
+The job 50 YC startups (2024-2027) sell: find and research leads, then write personalised outbound messages.
 
 ## 1. What is being offered
 Read `outbound/offer.md` if it exists. If not, ask once: what you offer, who it is for, one proof point (a number, a customer, a result), and what you want them to do (reply, call, try it). Save the answers to `outbound/offer.md`.

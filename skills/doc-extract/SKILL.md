@@ -5,7 +5,7 @@ description: Use when the user says "/doc-extract", "extract data from these pdf
 
 # /doc-extract: a folder of documents in, one clean table out
 
-The job 10 YC startups (2024-2026) sell outright, and dozens more (insurance, healthcare, logistics, finance) build on: extract structured data from documents.
+The job 10 YC startups (2024-2027) sell outright, and dozens more (insurance, healthcare, logistics, finance) build on: extract structured data from documents.
 
 ## 1. Agree the fields
 Look at 2-3 documents first. Propose the columns (e.g. for invoices: vendor, invoice_no, date, due_date, currency, subtotal, tax, total) with a type for each. Use the user's list if they have one. Save it as `extract/schema.json`.

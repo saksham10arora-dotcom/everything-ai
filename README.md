@@ -2,9 +2,9 @@
 
 # everything-ai
 
-**YC's 1,617 AI startups, taken apart. 2 in 3 sell a workflow your agent can already run.**
+**YC's 1,622 AI startups, taken apart. 2 in 3 sell a workflow your agent can already run.**
 
-Every AI startup YC funded since 2024, sorted by the job it does. The 10 biggest jobs one person can run are here as free skills for Claude Code and Codex, covering the core job of 377 of those startups. Free, MIT, no signup, no API key. They run on your own files.
+Every AI startup YC funded since 2024, sorted by the job it does. The 10 biggest jobs one person can run are here as free skills for Claude Code and Codex, covering the core job of 380 of those startups. Free, MIT, no signup, no API key. They run on your own files.
 
 <p align="center"><a href="https://yc-fyi.vercel.app/"><b>Look up any startup at yc-fyi.vercel.app</b></a></p>
 
@@ -19,9 +19,9 @@ claude plugin install everything-ai --marketplace saksham10arora-dotcom/everythi
 | The data and how it was made | [`data/`](data/) and [How this was made](#how-this-was-made) |
 
 ```
-1,617 AI startups in YC batches since 2024
-  134  (8%)   one person can rebuild it with an AI agent
-  954  (59%)  one person can run the core workflow; the product adds integrations, data and support
+1,622 AI startups in YC batches since 2024
+  136  (8%)   one person can rebuild it with an AI agent
+  957  (59%)  one person can run the core workflow; the product adds integrations, data and support
   529  (33%)  can't be rebuilt this way: hardware, AI infrastructure, biotech, regulated systems
 ```
 
@@ -34,13 +34,13 @@ Each skill does the core job a group of startups sells, on your own files, in yo
 | Skill | The job | YC startups doing it | Tested on | Result |
 |---|---|---:|---|---|
 | [`/evals`](skills/evals/SKILL.md) | Test and grade an AI prompt or agent | 69 | This repo's own labelling prompt | 13/20; found 3 real bugs, since fixed |
-| [`/due-diligence`](skills/due-diligence/SKILL.md) | Sourced memo on a company or market | 54 | The agent-evals market, late 2026 | Memo with 6 acquisitions and funding rounds, every number linked |
-| [`/outbound`](skills/outbound/SKILL.md) | Research prospects, draft outreach (never sends) | 48 | Two real YC dev-tool startups | 2 drafts with sourced hooks; 3 other candidates rejected with reasons |
-| [`/security-audit`](skills/security-audit/SKILL.md) | Secrets, vulnerable code, CI and agent risks | 44 | A public open-source repo | 5 high, 3 medium, 6 low, each with file:line |
+| [`/due-diligence`](skills/due-diligence/SKILL.md) | Sourced memo on a company or market | 55 | The agent-evals market, late 2026 | Memo with 6 acquisitions and funding rounds, every number linked |
+| [`/outbound`](skills/outbound/SKILL.md) | Research prospects, draft outreach (never sends) | 50 | Two real YC dev-tool startups | 2 drafts with sourced hooks; 3 other candidates rejected with reasons |
+| [`/security-audit`](skills/security-audit/SKILL.md) | Secrets, vulnerable code, CI and agent risks | 45 | A public open-source repo | 5 high, 3 medium, 6 low, each with file:line |
 | [`/bookkeeper`](skills/bookkeeper/SKILL.md) | Categorize a statement, reconcile, monthly summary | 43 | Bank statement with a planted duplicate | Caught the duplicate; balance check passed |
 | [`/contract-review`](skills/contract-review/SKILL.md) | What you're signing, clause by clause | 35 | Freelance contract with 8 one-sided clauses | Flagged all 8, with counter-asks |
 | [`/data-analyst`](skills/data-analyst/SKILL.md) | Answer questions over a CSV or database | 34 | This repo's data | Answer, chart, significance test, caveats |
-| [`/reg-watch`](skills/reg-watch/SKILL.md) | Which rules apply, what changed, what to do | 21 | A student's resume app in India | India's DPDP Act mapped by section, with dates |
+| [`/reg-watch`](skills/reg-watch/SKILL.md) | Which rules apply, what changed, what to do | 20 | A student's resume app in India | India's DPDP Act mapped by section, with dates |
 | [`/tutor`](skills/tutor/SKILL.md) | Lessons and quizzes from your own material | 19 | Bayes' theorem before an exam | Checked what was known first instead of lecturing |
 | [`/doc-extract`](skills/doc-extract/SKILL.md) | A folder of PDFs in, one clean table out | 10 | 4 invoices, one with a wrong total | Caught the wrong total |
 
@@ -75,16 +75,16 @@ The 529 "no" startups are mostly AI infrastructure, robots and hardware, drug di
 
 ## How this was made
 
-1. **Data.** Every company in YC's public directory, via the [yc-oss API](https://github.com/yc-oss/api) (6,413 companies). AI startups are batches from 2024 on whose one-liner or tags mention AI, LLMs or agents: 1,617.
+1. **Data.** Every company in YC's public directory, via the [yc-oss API](https://github.com/yc-oss/api) (6,424 companies). AI startups are batches from 2024 on whose one-liner or tags mention AI, LLMs or agents: 1,622.
 2. **Labels.** Claude Haiku labelled each startup with the job it does, its customer, and whether one person could rebuild the core workflow ([`scripts/classify.py`](scripts/classify.py)). The labelling prompt was itself tested with `/evals` before the final run. It scored 13/20 on the first version, three bugs were fixed, and then everything was relabelled with the fixed prompt.
 3. **Jobs.** A second pass mapped each startup to one of 52 jobs ([`scripts/cluster.py`](scripts/cluster.py)).
 4. **Skills.** The 10 biggest jobs that one person can actually run became skills. Each was run once, headless, on a real input.
 
-Reproduce the numbers above with `python3 scripts/stats.py`. Everything it reads is in [`data/`](data/). The website in [`docs/`](docs/) is built from the same files with `python3 scripts/site_data.py`.
+Reproduce the numbers above with `python3 scripts/stats.py`. Everything it reads is in [`data/`](data/). New YC startups are added every day with `scripts/update.py`. The website in [`docs/`](docs/) is built from the same files with `python3 scripts/site_data.py`.
 
 ## Limits
 
-- **The labels are model judgements, not tests.** Nobody rebuilt 1,617 products. "Partly" is a broad middle, and some calls are debatable. The full labels are in `data/labels.jsonl` to check.
+- **The labels are model judgements, not tests.** Nobody rebuilt 1,622 products. "Partly" is a broad middle, and some calls are debatable. The full labels are in `data/labels.jsonl` to check.
 - **One run per skill is a demo, not a benchmark.**
 - **These are personal-use versions.** They don't replace a company's integrations, scale, support or accountability.
 - **Not legal, financial or tax advice.** `/contract-review`, `/reg-watch`, `/bookkeeper` and `/due-diligence` say so, and say when to ask a professional.

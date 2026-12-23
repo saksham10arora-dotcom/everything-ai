@@ -5,7 +5,7 @@ description: Use when the user says "/data-analyst", "analyze this csv", "ask my
 
 # /data-analyst: ask a question, get an answer you can check
 
-The job 34 YC startups (2024-2026) sell: answer questions over data with charts and SQL.
+The job 34 YC startups (2024-2027) sell: answer questions over data with charts and SQL.
 
 ## 1. Look before answering
 Load the file with pandas (or sqlite3). Print: rows, columns, dtypes, nulls per column, 3 sample rows. Say anything odd (duplicate ids, dates stored as text, a column that is 40% empty) before analysing.

@@ -1,5 +1,5 @@
 """Build docs/data.json, the compact dataset the website reads, from data/."""
-import collections, html, json, os, shutil
+import collections, datetime, html, json, os, shutil
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "data")
@@ -22,7 +22,7 @@ NATIVE = {"coding-agents", "app-builder", "test-writing", "incident-debugging",
           "codebase-understanding", "code-review"}
 
 
-def build():
+def build(updated=None):
     labels = [json.loads(l) for l in open(os.path.join(DATA, "labels.jsonl"))]
     keys = {json.loads(l)["id"]: json.loads(l)["key"] for l in open(os.path.join(DATA, "jobs.jsonl"))}
     jobs = {j["key"]: j["job"] for j in json.load(open(os.path.join(DATA, "jobs_summary.json")))}
@@ -31,7 +31,14 @@ def build():
     rows.sort(key=lambda r: r[0].lower())
     per_skill = collections.Counter(SKILLS[r[4]] for r in rows if r[4] in SKILLS)
     solo = collections.Counter(r[5] for r in rows)
+    path = os.path.join(ROOT, "docs", "data.json")
+    before = json.load(open(path)) if os.path.exists(path) else {}
+    updated = updated or before.get("updated") or datetime.date.today().isoformat()
+    since = (datetime.date.fromisoformat(updated) - datetime.timedelta(days=14)).isoformat()
+    added = sorted((x for x in labels if x.get("added", "") > since), key=lambda x: (x["added"], x["id"]), reverse=True)
     return {
+        "updated": updated,
+        "added": [x["slug"] for x in added],
         "fields": ["name", "slug", "batch", "one_liner", "job", "verdict"],
         "rows": rows,
         "jobs": jobs,
@@ -75,17 +82,21 @@ def share_pages(rows, out_dir):
         os.makedirs(os.path.join(out_dir, slug))
         e = html.escape
         page = PAGE.format(title=e(f"{name}: can your agent already run its core workflow?"),
-                           desc=e(VERDICT[v] + " YC's 1,617 AI startups, taken apart."),
+                           desc=e(VERDICT[v] + " YC's AI startups, taken apart."),
                            slug=slug, name=e(name))
         with open(os.path.join(out_dir, slug, "index.html"), "w") as f:
             f.write(page)
 
 
-if __name__ == "__main__":
-    out = build()
+def main(updated=None):
+    out = build(updated)
     path = os.path.join(ROOT, "docs", "data.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     share_pages(out["rows"], os.path.join(ROOT, "docs", "s"))
     print(path, out["counts"])
+
+
+if __name__ == "__main__":
+    main()

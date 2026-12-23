@@ -5,7 +5,7 @@ description: Use when the user says "/reg-watch", "what regulations apply to", "
 
 # /reg-watch: which rules apply, what changed, what to do
 
-The job 21 YC startups (2024-2026) sell: track regulation and compliance risk.
+The job 20 YC startups (2024-2027) sell: track regulation and compliance risk.
 
 ## 1. Describe the thing
 In 3 lines: what the product or plan does, where it operates (countries/states), what data it touches (personal, health, financial, children's), and how it makes money. Ask for anything missing that changes the answer.
