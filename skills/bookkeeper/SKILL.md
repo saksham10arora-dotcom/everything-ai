@@ -5,7 +5,7 @@ description: Use when the user says "/bookkeeper", "categorize my transactions",
 
 # /bookkeeper: categorize, reconcile and summarize a statement
 
-The job 43 YC startups (2024-2026) sell: bookkeeping, reconciliation and monthly finance reports.
+The job 43 YC startups (2024-2027) sell: bookkeeping, reconciliation and monthly finance reports.
 
 ## 1. Read the statement
 - Load the export. Find date, description, amount (or debit/credit) and balance columns; say which columns you used.

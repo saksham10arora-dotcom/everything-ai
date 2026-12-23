@@ -5,7 +5,7 @@ description: Use when the user says "/security-audit", "security review", "audit
 
 # /security-audit: a security review of a repo, before someone else does it
 
-The job 44 YC startups (2024-2026) sell: find vulnerabilities, leaked secrets and risky code.
+The job 45 YC startups (2024-2027) sell: find vulnerabilities, leaked secrets and risky code.
 
 ## 1. Scope
 Default scope is the current git repo. Read the README and entry points first so findings are about how the code is actually used.

@@ -5,7 +5,7 @@ description: Use when the user says "/tutor", "teach me", "explain this topic", 
 
 # /tutor: lessons and quizzes built from your own material
 
-The job 19 YC startups (2024-2026) sell: personal tutoring, lessons and quizzes.
+The job 19 YC startups (2024-2027) sell: personal tutoring, lessons and quizzes.
 
 ## 1. Find the material and the goal
 - Source: the user's notes, slides, PDFs or syllabus if they point to them (prefer these over general knowledge, and cite file names). Otherwise the topic they name.

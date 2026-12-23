@@ -5,7 +5,7 @@ description: Use when the user says "/contract-review", "review this contract", 
 
 # /contract-review: know what you're signing
 
-The job 35 YC startups (2024-2026) sell in legal: review, research and redline legal documents.
+The job 35 YC startups (2024-2027) sell in legal: review, research and redline legal documents.
 
 ## 1. Read it whole
 Identify: parties, which side the user is on, what is being exchanged, length/term, governing law and jurisdiction. Ask which side they are on only if it is not obvious.

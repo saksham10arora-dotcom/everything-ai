@@ -2,7 +2,7 @@
  {
   "key": "agent-platform",
   "job": "platforms to build, deploy or run AI agents / AI employees for any business",
-  "startups": 128,
+  "startups": 129,
   "solo_score": 0.52,
   "examples": [
    "Turn AI adoption into a recurring revenue line.",
@@ -68,7 +68,6 @@
    "datafruit",
    "humwork",
    "cyberdesk",
-   "tryjanet",
    "proliferate",
    "trace-so",
    "manufact",
@@ -142,13 +141,15 @@
    "phone-harness",
    "maritime",
    "agentweb",
-   "luminary"
+   "luminary",
+   "valkai",
+   "microsandbox"
   ]
  },
  {
   "key": "ai-infra",
   "job": "model training, inference, GPUs, data infrastructure for AI",
-  "startups": 113,
+  "startups": 112,
   "solo_score": 0.19,
   "examples": [
    "AI chips for ultra-fast training and inference",
@@ -229,7 +230,6 @@
    "confluence-labs",
    "compresr",
    "overshoot",
-   "chamber",
    "tensortest",
    "dipole-labs",
    "carrot-labs",
@@ -469,7 +469,6 @@
    "perfectbit-inc",
    "most-robotic",
    "atrisa",
-   "tenet-industries",
    "hub-labs",
    "pairio",
    "ergodex-ai",
@@ -507,13 +506,14 @@
    "mantle-machines",
    "protoflow-ai",
    "vibe-robotics",
-   "hiro-industries"
+   "hiro-industries",
+   "wye-power"
   ]
  },
  {
   "key": "clinical-ops",
   "job": "healthcare admin: clinical notes, billing, prior auth, patient intake",
-  "startups": 83,
+  "startups": 81,
   "solo_score": 0.19,
   "examples": [
    "Copilot for radiologists",
@@ -534,7 +534,6 @@
    "trellis-ai",
    "copper-health",
    "attunement",
-   "cloudcruise",
    "inquery-2",
    "parallel",
    "fuse-2",
@@ -602,7 +601,6 @@
    "conus",
    "radley",
    "care-gp",
-   "hubble-ai",
    "avoca-systems",
    "allia-health",
    "altair-health",
@@ -774,7 +772,7 @@
  {
   "key": "biotech-science",
   "job": "drug discovery, biology, chemistry and physical science",
-  "startups": 52,
+  "startups": 54,
   "solo_score": 0.06,
   "examples": [
    "AI for Pharma Intelligence ",
@@ -838,14 +836,16 @@
    "primordiant",
    "halmos-labs",
    "biodelivera",
-   "canos"
+   "canos",
+   "bindwell",
+   "sculpta"
   ]
  },
  {
   "key": "construction-realestate",
   "job": "construction, architecture, property and real-estate operations",
-  "startups": 51,
-  "solo_score": 0.4,
+  "startups": 53,
+  "solo_score": 0.42,
   "examples": [
    "Ramp for Real Estate",
    "Field-First AI for home services",
@@ -907,7 +907,9 @@
    "telamont",
    "constor",
    "habu",
-   "contourholdings"
+   "contourholdings",
+   "taskhorse",
+   "sesa"
   ]
  },
  {
@@ -983,7 +985,7 @@
   "key": "voice-agent",
   "job": "answer or make phone calls with a voice agent",
   "startups": 51,
-  "solo_score": 0.33,
+  "solo_score": 0.34,
   "examples": [
    "AI operating system for veterinary care",
    "AI applied research lab building synthetic sapience; human-like AI",
@@ -1035,7 +1037,6 @@
    "lance",
    "cignara",
    "samora-ai",
-   "talking-computers",
    "callab-ai",
    "agentphone",
    "elbic",
@@ -1045,13 +1046,14 @@
    "antimattr",
    "rezora-io",
    "kairos-health",
-   "deepmark"
+   "deepmark",
+   "chert"
   ]
  },
  {
   "key": "fintech-banking",
   "job": "banking, payments, lending and money movement",
-  "startups": 45,
+  "startups": 46,
   "solo_score": 0.1,
   "examples": [
    "Payment infrastructure for machines",
@@ -1108,14 +1110,15 @@
    "useforward",
    "elimentary",
    "versine",
-   "blinka"
+   "blinka",
+   "uno-wallet"
   ]
  },
  {
   "key": "security-review",
   "job": "find security vulnerabilities, secrets or run pentests",
-  "startups": 44,
-  "solo_score": 0.45,
+  "startups": 45,
+  "solo_score": 0.46,
   "examples": [
    "Open-source agentic security automation platform",
    "LLM Security and Compliance",
@@ -1170,7 +1173,8 @@
    "armorer-labs",
    "0security",
    "graypass",
-   "openhack"
+   "openhack",
+   "satorus-group"
   ]
  },
  {
@@ -1237,7 +1241,7 @@
  {
   "key": "investing",
   "job": "investment research, trading or portfolio decisions",
-  "startups": 38,
+  "startups": 39,
   "solo_score": 0.32,
   "examples": [
    "AI research lab automating all of investing",
@@ -1287,7 +1291,8 @@
    "plek-ai",
    "volaren",
    "mnemonic-labs",
-   "datanode"
+   "datanode",
+   "asterline"
   ]
  },
  {
@@ -1391,9 +1396,9 @@
    "lyon",
    "contextdev",
    "alkera-ai",
-   "definite",
    "hardware-intelligence",
-   "obsessiondb"
+   "obsessiondb",
+   "pancake"
   ]
  },
  {
@@ -1501,7 +1506,7 @@
  {
   "key": "sales-outreach",
   "job": "research prospects and write personalised outbound sales emails or messages",
-  "startups": 31,
+  "startups": 32,
   "solo_score": 0.5,
   "examples": [
    "Automating the busy work for real estate agents",
@@ -1544,7 +1549,57 @@
    "palisade",
    "ai-coach",
    "grep-ai",
-   "quivly-ai"
+   "quivly-ai",
+   "octolane-ai"
+  ]
+ },
+ {
+  "key": "personal-assistant",
+  "job": "personal tasks, notes, memory, organising life",
+  "startups": 31,
+  "solo_score": 0.63,
+  "examples": [
+   "A personal agent for daily life",
+   "AI relationship app that keeps couples together",
+   "AI coach for your entire life",
+   "The AI accountability agent for startup founders",
+   "Generate a detailed log of everything you've worked on, automatically.",
+   "Candle helps friends and couples grow closer daily in just 5 minutes.",
+   "Agent with a computer",
+   "The memory computer for your digital life."
+  ],
+  "slugs": [
+   "jo",
+   "maia",
+   "deep24",
+   "pre",
+   "dayflow",
+   "candle",
+   "bud",
+   "oki",
+   "pickle-2",
+   "text-ai",
+   "bond",
+   "doe",
+   "epicenter",
+   "pally",
+   "caddy",
+   "nessie",
+   "logical",
+   "aside",
+   "sidekit",
+   "turnstone",
+   "reasonblocks",
+   "gbrain",
+   "heyclicky",
+   "moonshot-computer",
+   "anywhere",
+   "sentient-os",
+   "rivereditor",
+   "ravenphone",
+   "vexo",
+   "cyclon",
+   "sisyphus-labs"
   ]
  },
  {
@@ -1597,54 +1652,6 @@
   ]
  },
  {
-  "key": "personal-assistant",
-  "job": "personal tasks, notes, memory, organising life",
-  "startups": 30,
-  "solo_score": 0.63,
-  "examples": [
-   "A personal agent for daily life",
-   "AI relationship app that keeps couples together",
-   "AI coach for your entire life",
-   "The AI accountability agent for startup founders",
-   "Generate a detailed log of everything you've worked on, automatically.",
-   "Candle helps friends and couples grow closer daily in just 5 minutes.",
-   "Agent with a computer",
-   "The memory computer for your digital life."
-  ],
-  "slugs": [
-   "jo",
-   "maia",
-   "deep24",
-   "pre",
-   "dayflow",
-   "candle",
-   "bud",
-   "oki",
-   "pickle-2",
-   "text-ai",
-   "bond",
-   "doe",
-   "epicenter",
-   "pally",
-   "caddy",
-   "nessie",
-   "logical",
-   "aside",
-   "sidekit",
-   "turnstone",
-   "reasonblocks",
-   "gbrain",
-   "heyclicky",
-   "moonshot-computer",
-   "anywhere",
-   "sentient-os",
-   "rivereditor",
-   "ravenphone",
-   "vexo",
-   "cyclon"
-  ]
- },
- {
   "key": "commerce-retail",
   "job": "e-commerce, retail, restaurants and consumer shopping",
   "startups": 25,
@@ -1688,45 +1695,6 @@
   ]
  },
  {
-  "key": "compliance-monitoring",
-  "job": "track regulations, compliance, risk and audits",
-  "startups": 21,
-  "solo_score": 0.26,
-  "examples": [
-   "AI for risk and compliance",
-   "Modern OS for the financial back office. ",
-   "Compliance and back office workflows for Wealth Managers.",
-   "Reliable AI for Regulated Ops",
-   "AI Affiliate Network For Financial Companies",
-   "AI for SOX testing",
-   "Real-time governance for enterprise communications",
-   "AI Compliance Analysts for Banks & Fintechs"
-  ],
-  "slugs": [
-   "roe",
-   "greenboard",
-   "saturn",
-   "patched",
-   "affil-ai",
-   "midship",
-   "luthor",
-   "sphinx",
-   "cardamon",
-   "socratix-ai",
-   "tectoai",
-   "complydo",
-   "oxus",
-   "denki",
-   "markit",
-   "payna",
-   "oximy",
-   "inth",
-   "panacea",
-   "hickory-and-company",
-   "tovenai"
-  ]
- },
- {
   "key": "government",
   "job": "government, public sector and defense operations",
   "startups": 21,
@@ -1763,6 +1731,44 @@
    "polemos-industries",
    "reconero",
    "foreshadow-industries"
+  ]
+ },
+ {
+  "key": "compliance-monitoring",
+  "job": "track regulations, compliance, risk and audits",
+  "startups": 20,
+  "solo_score": 0.28,
+  "examples": [
+   "AI for risk and compliance",
+   "Modern OS for the financial back office. ",
+   "Compliance and back office workflows for Wealth Managers.",
+   "Reliable AI for Regulated Ops",
+   "AI Affiliate Network For Financial Companies",
+   "AI for SOX testing",
+   "Real-time governance for enterprise communications",
+   "AI Compliance Analysts for Banks & Fintechs"
+  ],
+  "slugs": [
+   "roe",
+   "greenboard",
+   "saturn",
+   "patched",
+   "affil-ai",
+   "midship",
+   "luthor",
+   "sphinx",
+   "cardamon",
+   "socratix-ai",
+   "tectoai",
+   "complydo",
+   "oxus",
+   "denki",
+   "markit",
+   "payna",
+   "oximy",
+   "inth",
+   "hickory-and-company",
+   "tovenai"
   ]
  },
  {
@@ -1876,6 +1882,42 @@
   ]
  },
  {
+  "key": "lead-research",
+  "job": "find, enrich or score leads, accounts and contacts",
+  "startups": 18,
+  "solo_score": 0.44,
+  "examples": [
+   "AI that updates your CRM for you",
+   "Give Salesforce the AI upgrade it deserves",
+   "The relationship intelligence platform for enterprise revenue",
+   "Protect and Grow Long-tail Revenue ",
+   "Intelligence Infrastructure on People and Entities",
+   "The growth OS for plaintiff-side law firms",
+   "Planet-scale people discovery.",
+   "Qualified leads for agentic workflows."
+  ],
+  "slugs": [
+   "drymerge",
+   "crmcopilot",
+   "centralize",
+   "outlit",
+   "sixtyfour",
+   "mimos",
+   "clodo",
+   "leadbay",
+   "the-hog",
+   "zarna",
+   "q2q",
+   "gojiberry-ai",
+   "lemonlime",
+   "ploid",
+   "clean",
+   "frontrunner",
+   "kiwi",
+   "fixture"
+  ]
+ },
+ {
   "key": "test-writing",
   "job": "write, run or maintain software tests (unit, e2e, QA)",
   "startups": 18,
@@ -1909,41 +1951,6 @@
    "rystic",
    "graphide",
    "aucert"
-  ]
- },
- {
-  "key": "lead-research",
-  "job": "find, enrich or score leads, accounts and contacts",
-  "startups": 17,
-  "solo_score": 0.44,
-  "examples": [
-   "AI that updates your CRM for you",
-   "Give Salesforce the AI upgrade it deserves",
-   "The relationship intelligence platform for enterprise revenue",
-   "Protect and Grow Long-tail Revenue ",
-   "Intelligence Infrastructure on People and Entities",
-   "The growth OS for plaintiff-side law firms",
-   "Planet-scale people discovery.",
-   "Qualified leads for agentic workflows."
-  ],
-  "slugs": [
-   "drymerge",
-   "crmcopilot",
-   "centralize",
-   "outlit",
-   "sixtyfour",
-   "mimos",
-   "clodo",
-   "leadbay",
-   "the-hog",
-   "zarna",
-   "q2q",
-   "gojiberry-ai",
-   "lemonlime",
-   "ploid",
-   "clean",
-   "frontrunner",
-   "kiwi"
   ]
  },
  {
@@ -2112,37 +2119,6 @@
   ]
  },
  {
-  "key": "support-agent",
-  "job": "answer customer support tickets, chats or emails from docs",
-  "startups": 13,
-  "solo_score": 0.38,
-  "examples": [
-   "Build AI Support Agents in Minutes",
-   "Conversational AI purpose-built for financial services",
-   "Enterprise AI customer support",
-   "Risotto auto-solves IT support requests using AI",
-   "Build an AI support agent that securely uses all your tools",
-   "AI customer operations for regulated industries.",
-   "AI agents for CX teams, starting with training and QA.",
-   "Infrastructure to power every customer interaction."
-  ],
-  "slugs": [
-   "duckie",
-   "monumint",
-   "open",
-   "risotto",
-   "parahelp",
-   "rulebase",
-   "solidroad",
-   "lapel",
-   "minimal-ai",
-   "humoniq",
-   "everest",
-   "clad-labs",
-   "rovi-health"
-  ]
- },
- {
   "key": "social-content",
   "job": "create or repurpose social media posts and marketing content",
   "startups": 13,
@@ -2233,6 +2209,36 @@
    "rivet-design",
    "palette-2",
    "moving-atoms"
+  ]
+ },
+ {
+  "key": "support-agent",
+  "job": "answer customer support tickets, chats or emails from docs",
+  "startups": 12,
+  "solo_score": 0.42,
+  "examples": [
+   "Build AI Support Agents in Minutes",
+   "Conversational AI purpose-built for financial services",
+   "Enterprise AI customer support",
+   "Risotto auto-solves IT support requests using AI",
+   "Build an AI support agent that securely uses all your tools",
+   "AI customer operations for regulated industries.",
+   "AI agents for CX teams, starting with training and QA.",
+   "Infrastructure to power every customer interaction."
+  ],
+  "slugs": [
+   "duckie",
+   "monumint",
+   "open",
+   "risotto",
+   "parahelp",
+   "rulebase",
+   "solidroad",
+   "lapel",
+   "minimal-ai",
+   "humoniq",
+   "everest",
+   "clad-labs"
   ]
  },
  {
@@ -2415,28 +2421,6 @@
   ]
  },
  {
-  "key": "spreadsheet-modeling",
-  "job": "build, audit or edit spreadsheets and financial models",
-  "startups": 6,
-  "solo_score": 0.5,
-  "examples": [
-   "AI Assistant for Excel",
-   "A reimagined workspace with AI at its core",
-   "The AI Analyst For Deal Teams",
-   "Foundation models for time series",
-   "AI formulas and document support for Microsoft Excel",
-   "Excel AI analyst for Power Users"
-  ],
-  "slugs": [
-   "carousel-technologies",
-   "paradigm",
-   "lumetric",
-   "the-forecasting-company",
-   "melder",
-   "crunched"
-  ]
- },
- {
   "key": "language-practice",
   "job": "practice speaking a language or communication",
   "startups": 6,
@@ -2456,6 +2440,26 @@
    "parrot",
    "aleph-lab",
    "quippy"
+  ]
+ },
+ {
+  "key": "spreadsheet-modeling",
+  "job": "build, audit or edit spreadsheets and financial models",
+  "startups": 5,
+  "solo_score": 0.5,
+  "examples": [
+   "AI Assistant for Excel",
+   "The AI Analyst For Deal Teams",
+   "Foundation models for time series",
+   "AI formulas and document support for Microsoft Excel",
+   "Excel AI analyst for Power Users"
+  ],
+  "slugs": [
+   "carousel-technologies",
+   "lumetric",
+   "the-forecasting-company",
+   "melder",
+   "crunched"
   ]
  },
  {
