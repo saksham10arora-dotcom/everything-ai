@@ -1620,3 +1620,4 @@
 {"id": 44661, "name": "Satorus Group", "slug": "satorus-group", "batch": "Winter 2027", "one_liner": "AI-powered intelligence investigations for risk and security", "job": "investigate risk and security", "solo": "partly", "who": "security teams", "added": "2026-12-23"}
 {"id": 44958, "name": "Pancake", "slug": "pancake", "batch": "Winter 2027", "one_liner": "The GTM data warehouse for agents", "job": "unify GTM data for agents", "solo": "partly", "who": "revenue teams", "added": "2026-12-23"}
 {"id": 45685, "name": "SESA", "slug": "sesa", "batch": "Winter 2027", "one_liner": "AI requirements management for construction", "job": "manage construction requirements", "solo": "partly", "who": "construction firms", "added": "2026-12-23"}
+{"id": 33342, "name": "Sidekick", "slug": "nex", "batch": "Summer 2026", "one_liner": "Make Retro Games with AI", "job": "turn ideas into retro games", "solo": "yes", "who": "anyone", "added": "2026-12-24"}

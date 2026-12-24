@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "everything-ai",
   "owner": { "name": "Saksham Arora", "url": "https://github.com/saksham10arora-dotcom" },
-  "metadata": { "description": "YC's 1,622 AI startups, taken apart. The jobs one person can run, as free skills." },
+  "metadata": { "description": "YC's 1,623 AI startups, taken apart. The jobs one person can run, as free skills." },
   "plugins": [
     {
       "name": "everything-ai",
