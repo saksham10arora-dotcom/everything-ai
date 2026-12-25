@@ -2,7 +2,7 @@
 
 # everything-ai
 
-**YC's 1,623 AI startups, taken apart. 2 in 3 sell a workflow your agent can already run.**
+**YC's 1,624 AI startups, taken apart. 2 in 3 sell a workflow your agent can already run.**
 
 Every AI startup YC funded since 2024, sorted by the job it does. The 10 biggest jobs one person can run are here as free skills for Claude Code and Codex, covering the core job of 380 of those startups. Free, MIT, no signup, no API key. They run on your own files.
 
@@ -19,9 +19,9 @@ claude plugin install everything-ai --marketplace saksham10arora-dotcom/everythi
 | The data and how it was made | [`data/`](data/) and [How this was made](#how-this-was-made) |
 
 ```
-1,623 AI startups in YC batches since 2024
+1,624 AI startups in YC batches since 2024
   137  (8%)   one person can rebuild it with an AI agent
-  957  (59%)  one person can run the core workflow; the product adds integrations, data and support
+  958  (59%)  one person can run the core workflow; the product adds integrations, data and support
   529  (33%)  can't be rebuilt this way: hardware, AI infrastructure, biotech, regulated systems
 ```
 
@@ -75,7 +75,7 @@ The 529 "no" startups are mostly AI infrastructure, robots and hardware, drug di
 
 ## How this was made
 
-1. **Data.** Every company in YC's public directory, via the [yc-oss API](https://github.com/yc-oss/api) (6,425 companies). AI startups are batches from 2024 on whose one-liner or tags mention AI, LLMs or agents: 1,623.
+1. **Data.** Every company in YC's public directory, via the [yc-oss API](https://github.com/yc-oss/api) (6,425 companies). AI startups are batches from 2024 on whose one-liner or tags mention AI, LLMs or agents: 1,624.
 2. **Labels.** Claude Haiku labelled each startup with the job it does, its customer, and whether one person could rebuild the core workflow ([`scripts/classify.py`](scripts/classify.py)). The labelling prompt was itself tested with `/evals` before the final run. It scored 13/20 on the first version, three bugs were fixed, and then everything was relabelled with the fixed prompt.
 3. **Jobs.** A second pass mapped each startup to one of 52 jobs ([`scripts/cluster.py`](scripts/cluster.py)).
 4. **Skills.** The 10 biggest jobs that one person can actually run became skills. Each was run once, headless, on a real input.
@@ -84,7 +84,7 @@ Reproduce the numbers above with `python3 scripts/stats.py`. Everything it reads
 
 ## Limits
 
-- **The labels are model judgements, not tests.** Nobody rebuilt 1,623 products. "Partly" is a broad middle, and some calls are debatable. The full labels are in `data/labels.jsonl` to check.
+- **The labels are model judgements, not tests.** Nobody rebuilt 1,624 products. "Partly" is a broad middle, and some calls are debatable. The full labels are in `data/labels.jsonl` to check.
 - **One run per skill is a demo, not a benchmark.**
 - **These are personal-use versions.** They don't replace a company's integrations, scale, support or accountability.
 - **Not legal, financial or tax advice.** `/contract-review`, `/reg-watch`, `/bookkeeper` and `/due-diligence` say so, and say when to ask a professional.
